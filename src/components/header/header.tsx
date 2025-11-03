@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { FaTelegram } from "react-icons/fa6";
-import { Button } from "@/components/ui/button"; 
+import { Button } from "@/components/ui/button";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,7 +14,7 @@ const Header = () => {
       <header className="font-instrument hidden lg:flex items-center justify-between px-8 py-6 w-[90%] mx-auto absolute left-1/2 transform -translate-x-1/2 top-10 z-50">
         <div className="flex items-center">
           <Image
-            src="/assets/logo.png"
+            src="/assets/Ncgm-logo.png"
             alt="Logo"
             width={55}
             height={55}
@@ -23,13 +24,13 @@ const Header = () => {
         </div>
         <nav className="flex lg:gap-6 2xl:gap-18">
           {["Services", "About", "Events", "Contact Us"].map((item) => (
-            <a
+            <Link
               key={item}
-              href="#"
+              href={item === "About" ? "/about-us" : "#"}
               className="flex items-center gap-1 lg:text-2xl font-medium text-white hover:text-gray-400 transition"
             >
               {item}
-            </a>
+            </Link>
           ))}
         </nav>
         <Button
@@ -39,9 +40,6 @@ const Header = () => {
           Talk to an Expert
         </Button>
       </header>
-
-
-      {/** Mobile Header **/}
       <header className="flex lg:hidden flex-col w-full px-5 py-4 absolute top-0 left-0 z-50 bg-black/30 backdrop-blur-sm">
         <div className="flex items-center justify-between">
           <Image
@@ -61,6 +59,7 @@ const Header = () => {
           </button>
         </div>
 
+        {/* Mobile Dropdown Menu */}
         {menuOpen && (
           <nav
             className="mt-5 flex flex-col space-y-4 bg-white rounded-2xl shadow-md p-5 border border-gray-100 animate-fadeIn"
@@ -69,14 +68,15 @@ const Header = () => {
               fontFamily: "Instrument Sans, sans-serif",
             }}
           >
-            {["Crypto Services", "Company", "Events", "Contactus"].map((item) => (
-              <a
+            {["Crypto Services", "Company", "Events", "Contact Us"].map((item) => (
+              <Link
                 key={item}
-                href="#"
+                href={item === "Company" ? "/about-us" : "#"}
                 className="flex items-center justify-between text-lg font-medium text-gray-800 hover:text-cyan-600 transition"
               >
-                {item} <ChevronDown className="w-3 h-3 text-black/50" />
-              </a>
+                {item}
+                <ChevronDown className="w-3 h-3 text-black/50" />
+              </Link>
             ))}
             <Button className="flex items-center justify-center font-extralight text-xl px-6 py-3 bg-(--color-primary) rounded-full transition hover:bg-cyan-600">
               Talk to an Expert <FaTelegram className="ml-2 h-5 w-5" />
@@ -84,7 +84,6 @@ const Header = () => {
           </nav>
         )}
       </header>
-
       <style jsx>{`
         @keyframes fadeIn {
           from {
