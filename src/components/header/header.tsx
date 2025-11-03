@@ -1,0 +1,104 @@
+"use client";
+import React, { useState } from "react";
+import Image from "next/image";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { FaTelegram } from "react-icons/fa6";
+import { Button } from "@/components/ui/button"; 
+
+const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <>
+      <header className="font-instrument hidden lg:flex items-center justify-between px-8 py-6 w-[90%] mx-auto absolute left-1/2 transform -translate-x-1/2 top-10 z-50">
+        <div className="flex items-center">
+          <Image
+            src="/assets/logo.png"
+            alt="Logo"
+            width={55}
+            height={55}
+            className="rounded-full"
+            priority
+          />
+        </div>
+        <nav className="flex lg:gap-6 2xl:gap-18">
+          {["Services", "About", "Events", "Contact Us"].map((item) => (
+            <a
+              key={item}
+              href="#"
+              className="flex items-center gap-1 lg:text-2xl font-medium text-white hover:text-gray-400 transition"
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+        <Button
+          className="font-instrument flex items-center justify-center font-medium lg:text-lg px-10 py-6 lg:w-[13.75rem] cursor-pointer rounded-lg bg-(--color-primary) text-black transition-all hover:bg-cyan-600"
+        >
+          <FaTelegram className="w-7 h-7 mr-2" />
+          Talk to an Expert
+        </Button>
+      </header>
+
+
+      {/** Mobile Header **/}
+      <header className="flex lg:hidden flex-col w-full px-5 py-4 absolute top-0 left-0 z-50 bg-black/30 backdrop-blur-sm">
+        <div className="flex items-center justify-between">
+          <Image
+            src="/assets/logo.png"
+            alt="Logo"
+            width={50}
+            height={50}
+            className="rounded-full"
+            priority
+          />
+          <button
+            className="text-white hover:text-cyan-600 transition"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle Menu"
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <nav
+            className="mt-5 flex flex-col space-y-4 bg-white rounded-2xl shadow-md p-5 border border-gray-100 animate-fadeIn"
+            style={{
+              animation: "fadeIn 0.25s ease-out forwards",
+              fontFamily: "Instrument Sans, sans-serif",
+            }}
+          >
+            {["Crypto Services", "Company", "Events", "Contactus"].map((item) => (
+              <a
+                key={item}
+                href="#"
+                className="flex items-center justify-between text-lg font-medium text-gray-800 hover:text-cyan-600 transition"
+              >
+                {item} <ChevronDown className="w-3 h-3 text-black/50" />
+              </a>
+            ))}
+            <Button className="flex items-center justify-center font-extralight text-xl px-6 py-3 bg-(--color-primary) rounded-full transition hover:bg-cyan-600">
+              Talk to an Expert <FaTelegram className="ml-2 h-5 w-5" />
+            </Button>
+          </nav>
+        )}
+      </header>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+    </>
+  );
+};
+
+export default Header;
