@@ -14,7 +14,7 @@ const Header = () => {
       <header className="font-instrument hidden lg:flex items-center justify-between px-8 py-6 w-[90%] mx-auto absolute left-1/2 transform -translate-x-1/2 top-10 z-50">
         <div className="flex items-center">
           <Image
-            src="/assets/Ncgm-logo.png"
+            src="/assets/logo.png"
             alt="Logo"
             width={55}
             height={55}
