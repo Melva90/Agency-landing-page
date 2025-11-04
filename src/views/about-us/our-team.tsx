@@ -56,13 +56,13 @@ export default function OurTeam() {
               <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <a
                   href="#"
-                  className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-(--color-primary) hover:text-white transition"
+                  className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-primary hover:text-white transition"
                 >
                   <RiTwitterXFill size={16} />
                 </a>
                 <a
                   href="#"
-                  className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-(--color-primary) hover:text-white transition"
+                  className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-primary hover:text-white transition"
                 >
                   <FaLinkedinIn size={16} />
                 </a>

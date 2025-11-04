@@ -49,7 +49,7 @@ const OurPurpose = () => {
               To bridge the gap between brands 
             </p>
           </div>
-          <div className="font-instrument absolute bottom-2 left-2 bg-(--color-primary) text-white p-6 rounded-xl shadow-lg w-44 h-40">
+          <div className="font-instrument absolute bottom-2 left-2 bg-primary text-white p-6 rounded-xl shadow-lg w-44 h-40">
             <h3 className="text-lg font-semibold mb-2">Mission.</h3>
             <p className="text-sm leading-snug opacity-90">
               To redefine global digital marketing by empowering decentralized

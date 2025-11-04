@@ -34,7 +34,7 @@ const Header = () => {
           ))}
         </nav>
         <Button
-          className="font-instrument flex items-center justify-center font-medium lg:text-lg px-10 py-6 lg:w-[13.75rem] cursor-pointer rounded-lg bg-(--color-primary) text-black transition-all hover:bg-cyan-600"
+          className="font-instrument flex items-center justify-center font-medium lg:text-lg px-10 py-6 lg:w-55 cursor-pointer rounded-lg bg-primary text-black transition-all hover:bg-cyan-600"
         >
           <FaTelegram className="w-7 h-7 mr-2" />
           Talk to an Expert
@@ -43,7 +43,7 @@ const Header = () => {
       <header className="flex lg:hidden flex-col w-full px-5 py-4 absolute top-0 left-0 z-50 bg-black/30 backdrop-blur-sm">
         <div className="flex items-center justify-between">
           <Image
-            src="/assets/logo.png"
+            src="/assets/Ncgm-logo.png"
             alt="Logo"
             width={50}
             height={50}
@@ -68,7 +68,7 @@ const Header = () => {
               fontFamily: "Instrument Sans, sans-serif",
             }}
           >
-            {["Crypto Services", "Company", "Events", "Contact Us"].map((item) => (
+            {["Services", "About", "Events", "Contact Us"].map((item) => (
               <Link
                 key={item}
                 href={item === "Company" ? "/about-us" : "#"}
@@ -78,7 +78,7 @@ const Header = () => {
                 <ChevronDown className="w-3 h-3 text-black/50" />
               </Link>
             ))}
-            <Button className="flex items-center justify-center font-extralight text-xl px-6 py-3 bg-(--color-primary) rounded-full transition hover:bg-cyan-600">
+            <Button className="flex items-center justify-center font-extralight text-xl px-6 py-3 bg-primary rounded-full transition hover:bg-cyan-600">
               Talk to an Expert <FaTelegram className="ml-2 h-5 w-5" />
             </Button>
           </nav>

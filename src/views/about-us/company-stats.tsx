@@ -17,7 +17,7 @@ const CompanyStats = () => {
         </h2>
       </div>
       <div className="flex flex-col sm:flex-row justify-center items-center lg:mt-40 sm:gap-6 lg:gap-0 gap-10">
-        <div className="relative rounded-2xl w-[240px] h-[280px] p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md">
+        <div className="relative rounded-2xl w-60 h-80 p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md">
           <div className="absolute top-0 left-0 w-12 h-12 bg-cyan-300/20 rounded-br-[20px] rounded-tl-2xl backdrop-blur-[1px]" />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <h3 className="text-4xl font-semibold mb-1">100+</h3>
@@ -30,7 +30,7 @@ const CompanyStats = () => {
             </p>
           </div>
         </div>
-        <div className="relative rounded-2xl w-[240px] h-[280px] p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md sm:rotate-0 lg:rotate-[16deg] sm:bottom-0 lg:bottom-20">
+        <div className="relative rounded-2xl w-60 h-80 p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md sm:rotate-0 lg:rotate-16 sm:bottom-0 lg:bottom-20">
           <div className="absolute top-0 left-0 w-12 h-12 bg-cyan-300/20 rounded-br-[20px] rounded-tl-2xl backdrop-blur-[1px]" />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <h3 className="text-4xl font-semibold mb-1">90%</h3>
@@ -41,7 +41,7 @@ const CompanyStats = () => {
             </p>
           </div>
         </div>
-        <div className="relative rounded-2xl w-[240px] h-[280px] p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md">
+        <div className="relative rounded-2xl w-60 h-80 p-8 text-center border border-(--color-light-9) shadow-sm transition-all hover:shadow-md">
           <div className="absolute top-0 left-0 w-12 h-12 bg-cyan-300/20 rounded-br-[20px] rounded-tl-2xl backdrop-blur-[1px]" />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <h3 className="text-4xl font-semibold mb-1">360°</h3>

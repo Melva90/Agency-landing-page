@@ -16,7 +16,7 @@ const Index = () => {
       </video>
       <div className="relative z-10 flex flex-col justify-center w-full mt-16 lg:w-[60%] space-y-10 max-w-4xl">
         <div className="flex items-center gap-2 lg:mb-30">
-          <div className="w-3 h-3 bg-(--color-primary) rounded-full"></div>
+          <div className="w-3 h-3 bg-primary rounded-full"></div>
           <span className="font-instrument text-sm sm:text-base md:text-lg  text-white uppercase">
             ABOUT US
           </span>
