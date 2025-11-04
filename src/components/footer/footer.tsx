@@ -13,12 +13,12 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="font-host relative w-full text-white bg-gradient-to-b from-[var(--color-dark-1)] to-[var(--color-dark-2)] pt-20 pb-12 overflow-hidden min-h-[screen]">
+    <footer className="font-host relative w-full text-white bg-linear-to-b from-(--color-dark-1) to-(--color-dark-2) pt-20 pb-12 overflow-hidden min-h-[screen]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mb-20 z-10 relative">
         <div>
           <div className="flex items-center gap-2 mb-4">
             <Image
-              src="/assets/logo.png"
+              src="/assets/Ncgm-logo.png"
               alt="NC Global Media"
               width={32}
               height={32}
@@ -31,7 +31,7 @@ export default function Footer() {
         </div>
         <div className="lg:ml-3">
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-(--color-primary)" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="text-white font-medium text-base">Navigation</span>
           </div>
           <ul className="space-y-2 text-gray-300 text-sm">
@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-(--color-primary)" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="text-white font-medium text-base">Insights</span>
           </div>
           <ul className="space-y-2 text-gray-300 text-sm">
@@ -53,7 +53,7 @@ export default function Footer() {
         </div>
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-(--color-primary)" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="text-white font-medium text-base">Socials</span>
           </div>
           <ul className="space-y-2 text-gray-300 text-sm">
@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-(--color-primary)" />
+            <span className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="text-white font-medium text-base">Contact</span>
           </div>
           <ul className="space-y-2 text-gray-300 text-sm">
