@@ -23,19 +23,27 @@ const Header = () => {
           />
         </div>
         <nav className="flex lg:gap-6 2xl:gap-18">
-          {["Services", "About", "Events", "Contact Us"].map((item) => (
-            <Link
-              key={item}
-              href={item === "About" ? "/about-us" : "#"}
-              className="flex items-center gap-1 lg:text-2xl font-medium text-white hover:text-gray-400 transition"
-            >
-              {item}
-            </Link>
-          ))}
+          {["Home", "Services", "About", "Events", "Contact Us"].map((item) => {
+            let href = "#";
+            if (item === "About") href = "/about-us";
+            if (item === "Events") href = "https://ncblockfiesta.com/";
+            if (item === "Contact Us") href = "/contact-us";
+            if (item === "Services") href = "/404";
+            if (item === "Home") href = "/";
+
+            return (
+              <Link
+                key={item}
+                href={href}
+                target={item === "Events" ? "_blank" : "_self"} 
+                className="flex items-center gap-1 lg:text-2xl font-medium text-white hover:text-gray-400 transition"
+              >
+                {item}
+              </Link>
+            );
+          })}
         </nav>
-        <Button
-          className="font-instrument flex items-center justify-center font-medium lg:text-lg px-10 py-6 lg:w-55 cursor-pointer rounded-lg bg-primary text-black transition-all hover:bg-cyan-600"
-        >
+        <Button className="font-instrument flex items-center justify-center font-medium lg:text-lg px-10 py-6 lg:w-55 cursor-pointer rounded-lg bg-primary text-black transition-all hover:bg-cyan-600">
           <FaTelegram className="w-7 h-7 mr-2" />
           Talk to an Expert
         </Button>
@@ -43,23 +51,21 @@ const Header = () => {
       <header className="flex lg:hidden flex-col w-full px-5 py-4 absolute top-0 left-0 z-50 bg-black/30 backdrop-blur-sm">
         <div className="flex items-center justify-between">
           <Image
-            src="/assets/Ncgm-logo.png"
+            src="/assets/logo.png"
             alt="Logo"
             width={50}
             height={50}
             className="rounded-full"
             priority
           />
-          <button
+          <Button
             className="text-white hover:text-cyan-600 transition"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle Menu"
           >
             {menuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+          </Button>
         </div>
-
-        {/* Mobile Dropdown Menu */}
         {menuOpen && (
           <nav
             className="mt-5 flex flex-col space-y-4 bg-white rounded-2xl shadow-md p-5 border border-gray-100 animate-fadeIn"
@@ -68,22 +74,33 @@ const Header = () => {
               fontFamily: "Instrument Sans, sans-serif",
             }}
           >
-            {["Services", "About", "Events", "Contact Us"].map((item) => (
-              <Link
-                key={item}
-                href={item === "Company" ? "/about-us" : "#"}
-                className="flex items-center justify-between text-lg font-medium text-gray-800 hover:text-cyan-600 transition"
-              >
-                {item}
-                <ChevronDown className="w-3 h-3 text-black/50" />
-              </Link>
-            ))}
+            {["Home", "Services", "About", "Events", "Contact Us"].map((item) => {
+              let href = "#";
+              if (item === "About") href = "/about-us";
+              if (item === "Events") href = "https://ncblockfiesta.com/";
+              if (item === "Contact Us") href = "/contact-us";
+              if (item === "Services") href = "/404";
+              if (item === "Home") href = "/";
+
+              return (
+                <Link
+                  key={item}
+                  href={href}
+                  target={item === "Events" ? "_blank" : "_self"}
+                  className="flex items-center justify-between text-lg font-medium text-gray-800 hover:text-cyan-600 transition"
+                >
+                  {item}
+                  <ChevronDown className="w-3 h-3 text-black/50" />
+                </Link>
+              );
+            })}
             <Button className="flex items-center justify-center font-extralight text-xl px-6 py-3 bg-primary rounded-full transition hover:bg-cyan-600">
               Talk to an Expert <FaTelegram className="ml-2 h-5 w-5" />
             </Button>
           </nav>
         )}
       </header>
+
       <style jsx>{`
         @keyframes fadeIn {
           from {
