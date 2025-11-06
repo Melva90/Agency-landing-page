@@ -33,7 +33,7 @@ export default function OurClients() {
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] items-start gap-8 sm:gap-12 lg:gap-20">
         <div className="relative">
           <div className="absolute top-0 -left-full lg:w-160 h-1 bg-gray-300" />
-          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl font-semibold">
+          <h2 className="mt-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light">
             Our Clients
           </h2>
         </div>
@@ -71,7 +71,7 @@ export default function OurClients() {
           );
         })}
       </div>
-      <div className="max-w-7xl mx-auto mt-8 sm:mt-10 border-t border-gray-300"></div>
+      <div className="w-240 ml-140 sm:mt-10 border-t border-gray-300"></div>
     </section>
   );
 }

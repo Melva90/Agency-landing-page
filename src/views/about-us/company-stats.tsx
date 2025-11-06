@@ -55,7 +55,7 @@ const CompanyStats = () => {
           />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <motion.h3
-              className="text-4xl font-semibold mb-1"
+              className="text-5xl font-host font-medium mb-1"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28 }}
@@ -73,7 +73,7 @@ const CompanyStats = () => {
               Web3 projects scaled globally
             </motion.p>
             <motion.p
-              className="text-xs text-(--color-light-7) leading-snug"
+              className="text-xs text-(--color-light-7) leading-snug mt-10"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.40 }}
@@ -100,7 +100,7 @@ const CompanyStats = () => {
           />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <motion.h3
-              className="text-4xl font-semibold mb-1"
+              className="text-5xl font-host font-medium mb-1"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.34 }}
@@ -118,7 +118,7 @@ const CompanyStats = () => {
               client retention rate
             </motion.p>
             <motion.p
-              className="text-xs text-(--color-light-7) leading-snug"
+              className="text-xs text-(--color-light-7) leading-snug mt-10"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.46 }}
@@ -145,7 +145,7 @@ const CompanyStats = () => {
           />
           <div className="font-instrument flex flex-col justify-center items-center h-full">
             <motion.h3
-              className="text-4xl font-semibold mb-1"
+              className="text-5xl font-host font-medium mb-1"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.40 }}
@@ -163,7 +163,7 @@ const CompanyStats = () => {
               creative + data-driven strategy
             </motion.p>
             <motion.p
-              className="text-xs text-(--color-light-7) leading-snug"
+              className="text-xs text-(--color-light-7) leading-snug mt-10"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.52 }}

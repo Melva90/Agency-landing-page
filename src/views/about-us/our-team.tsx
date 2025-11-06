@@ -57,7 +57,7 @@ export default function OurTeam() {
           style={{ transformOrigin: "left" }}
         />
 
-        <div className="grid md:grid-cols-2 gap-8 leading-relaxed">
+        <div className="grid md:grid-cols-2 gap-24 leading-relaxed">
           <motion.p
             initial={{ opacity: 0, x: -10 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -76,13 +76,13 @@ export default function OurTeam() {
             viewport={{ once: true }}
           >
             At NC Global Media, our values form the foundation of every idea, 
-            collaboration, and success story we create. We’re not just a marketing agency —
-            we’re a collective of strategists, designers, creators, and crypto believers, 
+            collaboration, and success story we create.
+            <span className="block h-4" />
+            We’re not just a marketing agency — we’re a collective of strategists, designers, creators, and crypto believers, 
             all united by one mission: to make blockchain mainstream.
           </motion.p>
         </div>
       </div>
-
       <div className="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-16">
         {teamMembers.map((member, i) => {
           const entranceDelay = 0.12 + i * 0.06;
@@ -90,7 +90,7 @@ export default function OurTeam() {
           return (
             <motion.div
               key={i}
-              className="flex flex-col lg:items-start items-center text-center lg:text-left group cursor-pointer"
+              className="group flex flex-col lg:items-start items-center text-center lg:text-left cursor-pointer"
               initial={{ opacity: 0, y: 20, scale: 0.995 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.75, ease: "easeOut", delay: entranceDelay }}
@@ -98,48 +98,46 @@ export default function OurTeam() {
               whileHover={{ scale: 1.02 }}
             >
               <motion.div
-                className="relative w-full h-60 aspect-square bg-cyan-400/15 overflow-visible shadow-md transition-all duration-500 transform hover:-translate-y-2 rounded-2xl"
-                aria-hidden={false}
+                className="relative w-full h-60 aspect-square bg-cyan-400/15 shadow-md transition-all duration-500 transform rounded-none 
+                           group-hover:rounded-tr-xl group-hover:rounded-br-xl group-hover:-translate-y-2 overflow-visible"
               >
                 <motion.div
-                  className="w-full h-full"
+                  className="w-full h-full relative"
                   animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 4 + (i % 3) * 0.4, ease: "easeInOut", repeat: Infinity }}
-                  whileHover={{ y: -6 }} 
+                  transition={{ duration: 4 + (i % 3) * 0.4, ease: 'easeInOut', repeat: Infinity }}
+                  whileHover={{ y: -6 }}
                 >
                   <Image
                     src={member.img}
                     alt={member.name}
                     width={160}
                     height={180}
-                    className="absolute bottom-0 left-1/2 lg:left-[-20%] -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 scale-100 group-hover:scale-100 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="absolute bottom-0 left-1/2 lg:left-[-20%] -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 
+                               grayscale group-hover:grayscale-0 transition-all duration-500"
                   />
-
-                  <motion.div
-                    className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ duration: 0.6, delay: entranceDelay }}
-                    viewport={{ once: true }}
+                  <div
+                    className="absolute top-3 right-3 flex gap-2 opacity-0 pointer-events-none transition-all duration-300 
+                               group-hover:opacity-100 group-hover:pointer-events-auto"
                   >
                     <a
                       href="#"
-                      className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-primary hover:text-white transition"
+                      className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
+                                 hover:bg-primary hover:text-white transition"
                       aria-label={`${member.name} Twitter`}
                     >
                       <RiTwitterXFill size={16} />
                     </a>
                     <a
                       href="#"
-                      className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow hover:bg-primary hover:text-white transition"
+                      className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
+                                 hover:bg-primary hover:text-white transition"
                       aria-label={`${member.name} LinkedIn`}
                     >
                       <FaLinkedinIn size={16} />
                     </a>
-                  </motion.div>
+                  </div>
                 </motion.div>
               </motion.div>
-
               <div className="flex flex-col lg:items-start items-center mt-3 lg:-ml-6">
                 <motion.h3
                   className="text-sm font-medium border border-gray-300 rounded-full px-4 py-1"
@@ -165,7 +163,6 @@ export default function OurTeam() {
           );
         })}
       </div>
-
       <div className="flex justify-center mt-14">
         <motion.button
           className="flex items-center gap-2 border border-(--color-light-9) px-6 py-2 hover:bg-gray-50 transition"

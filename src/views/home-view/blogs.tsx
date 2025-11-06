@@ -63,14 +63,8 @@ export default function Blogs() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <motion.div
-                animate={{
-                  scale: [1, 1.2, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 className="w-3 h-3 rounded-full bg-(--color-bg-2)"
               />
               <p className="text-sm tracking-wider text-black font-medium">
@@ -92,7 +86,7 @@ export default function Blogs() {
             </p>
             <Link
               href="#"
-              className="inline-flex items-center gap-2 text-base font-medium hover:text-(--color-light-8) transition mt-4 group"
+              className="inline-flex items-center gap-2 text-base font-medium hover:text-(--color-light-8) transition mt-4 lg:mt-16 group"
             >
               <span>View all blogs</span>
               <motion.div
@@ -104,6 +98,7 @@ export default function Blogs() {
             </Link>
           </motion.div>
         </motion.div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {blogs.map((blog, index) => (
             <motion.div
@@ -120,32 +115,43 @@ export default function Blogs() {
                     "0px 12px 35px -10px rgba(0,0,0,0.15), 0px 0px 20px rgba(0,196,204,0.2)",
                 }}
                 transition={{ duration: 0.3 }}
-                className="w-full rounded-2xl p-8 bg-(--color-bg-2) flex flex-col justify-between h-80 transition relative overflow-hidden"
+                className="w-full rounded-2xl p-8 relative flex flex-col justify-between h-80 overflow-hidden"
               >
-                <motion.div
-                  animate={{ y: [0, -8, 0], rotate: [0, 5, -5, 0] }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="flex items-center mb-4"
-                >
-                  <Image
-                    src="/assets/updown2.png"
-                    alt="decor"
-                    width={60}
-                    height={60}
-                    className="object-contain opacity-80"
-                  />
-                </motion.div>
-                <h3 className="text-2xl text-white max-w-xs font-semibold leading-snug mb-6">
-                  {blog.title}
-                </h3>
-                <div className="border-t border-white/30 pt-4 text-sm text-(--color-border-1) -mx-8 px-8">
-                  {blog.author}
+                <Image
+                  src="/assets/blog-card.png"
+                  alt="Blog background"
+                  fill
+                  className="object-cover absolute inset-0 z-0 rounded-2xl"
+                />
+                <div className="absolute inset-0  z-10 rounded-2xl transition group-hover:bg-black/20" />
+
+                <div className="relative z-20 flex flex-col justify-between h-full">
+                  <motion.div
+                    animate={{ y: [0, -8, 0], rotate: [0, 5, -5, 0] }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="flex items-center mb-4"
+                  >
+                    <Image
+                      src="/assets/updown2.png"
+                      alt="decor"
+                      width={60}
+                      height={60}
+                      className="object-contain opacity-80"
+                    />
+                  </motion.div>
+                  <h3 className="text-2xl text-white max-w-xs font-semibold leading-snug mb-6">
+                    {blog.title}
+                  </h3>
+                  <div className="border-t border-white/40 pt-4 text-sm text-white/70">
+                    {blog.author}
+                  </div>
                 </div>
               </motion.div>
+
               <motion.div
                 className="mt-5"
                 initial={{ opacity: 0, y: 20 }}
