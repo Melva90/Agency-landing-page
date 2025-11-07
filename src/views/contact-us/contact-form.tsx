@@ -1,3 +1,4 @@
+// src/app/contact/ContactForm.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -5,9 +6,17 @@ import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { useCreateContact } from "@/hooks/use-create-contact";
+
+type Values = {
+  name: string;
+  contact: string; // local field (maps to telegramOrWhatsapp)
+  email: string;
+  message: string;
+};
 
 export default function ContactForm() {
-  const [values, setValues] = useState({
+  const [values, setValues] = useState<Values>({
     name: "",
     contact: "",
     email: "",
@@ -16,13 +25,14 @@ export default function ContactForm() {
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
 
-  const emailRegex =
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+  const { createContact, loading, error: submitError, success } = useCreateContact();
 
-  function validateField(field: string, value: string) {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i;
+
+  function validateField(field: keyof Values, value: string) {
     switch (field) {
       case "name":
         if (!value.trim()) return "Name is required.";
@@ -46,7 +56,7 @@ export default function ContactForm() {
 
   function validateAll() {
     const nextErrors: Record<string, string> = {};
-    (Object.keys(values) as (keyof typeof values)[]).forEach((k) => {
+    (Object.keys(values) as (keyof Values)[]).forEach((k) => {
       const err = validateField(k, values[k]);
       if (err) nextErrors[k] = err;
     });
@@ -54,45 +64,61 @@ export default function ContactForm() {
     return Object.keys(nextErrors).length === 0;
   }
 
-  const handleChange = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (field: keyof Values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((s) => ({ ...s, [field]: e.target.value }));
     if (touched[field]) {
       setErrors((prev) => ({ ...prev, [field]: validateField(field, e.target.value) }));
     }
   };
 
-  const handleBlur = (field: string) => () => {
+  const handleBlur = (field: keyof Values) => () => {
     setTouched((s) => ({ ...s, [field]: true }));
-    setErrors((prev) => ({ ...prev, [field]: validateField(field, values[field as keyof typeof values]) }));
+    setErrors((prev) => ({ ...prev, [field]: validateField(field, values[field]) }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, contact: true, email: true, message: true });
+    setServerMessage(null);
+
     if (!validateAll()) return;
 
-    setSubmitting(true);
-    setSubmitted(false);
+    try {
+      const res = await createContact({
+        name: values.name,
+        telegramOrWhatsapp: values.contact,
+        email: values.email,
+        message: values.message,
+      });
 
-    setTimeout(() => {
-      setSubmitting(false);
+      // Normal server response (when backend returns JSON with message)
+      if (res?.message) {
+        setServerMessage(res.message);
+      } else if (res?.fallback === "beacon") {
+        setServerMessage("Submitted (sent via beacon fallback). It may appear in DB shortly.");
+      } else {
+        setServerMessage("Submitted successfully.");
+      }
+
       setSubmitted(true);
       setValues({ name: "", contact: "", email: "", message: "" });
       setTouched({});
       setErrors({});
-    }, 700);
+    } catch (err) {
+      // createContact sets error state; just ensure UI shows it
+      console.error("Contact submit failed:", err);
+    }
   };
 
-  const isDisabled = submitting;
+  const isDisabled = loading;
 
   return (
     <section className="font-instrument relative w-full h-auto lg:h-[80vh] flex flex-col lg:flex-row font-host overflow-hidden">
       <div className="flex flex-col justify-between w-full lg:w-[28%] min-w-[260px] px-6 sm:px-8 lg:px-12 py-10 lg:py-16 relative border-b lg:border-none">
-        <div className="hidden lg:block absolute left-0 top-20 h-[75%] w-2 bg-white"></div>
+        <div className="hidden lg:block absolute left-0 top-20 h-[75%] w-2 bg-white" />
         <div className="mt-4 lg:mt-10">
           <p className="text-sm sm:text-base text-(--color-dark-5) leading-relaxed max-w-xs">
-            Let’s turn your blockchain vision into a{" "}
-            <br className="hidden sm:block" /> global brand story.
+            Let’s turn your blockchain vision into a <br className="hidden sm:block" /> global brand story.
           </p>
         </div>
         <div className="mt-8 lg:mb-10">
@@ -122,9 +148,7 @@ export default function ContactForm() {
               aria-describedby={errors.name ? "err-name" : undefined}
             />
             {errors.name && touched.name && (
-              <p id="err-name" className="mt-1 text-xs text-red-500">
-                {errors.name}
-              </p>
+              <p id="err-name" className="mt-1 text-xs text-red-500">{errors.name}</p>
             )}
           </div>
 
@@ -140,9 +164,7 @@ export default function ContactForm() {
               aria-describedby={errors.contact ? "err-contact" : undefined}
             />
             {errors.contact && touched.contact && (
-              <p id="err-contact" className="mt-1 text-xs text-red-500">
-                {errors.contact}
-              </p>
+              <p id="err-contact" className="mt-1 text-xs text-red-500">{errors.contact}</p>
             )}
           </div>
 
@@ -158,9 +180,7 @@ export default function ContactForm() {
               aria-describedby={errors.email ? "err-email" : undefined}
             />
             {errors.email && touched.email && (
-              <p id="err-email" className="mt-1 text-xs text-red-500">
-                {errors.email}
-              </p>
+              <p id="err-email" className="mt-1 text-xs text-red-500">{errors.email}</p>
             )}
           </div>
 
@@ -176,9 +196,7 @@ export default function ContactForm() {
               aria-describedby={errors.message ? "err-message" : undefined}
             />
             {errors.message && touched.message && (
-              <p id="err-message" className="mt-1 text-xs text-red-500">
-                {errors.message}
-              </p>
+              <p id="err-message" className="mt-1 text-xs text-red-500">{errors.message}</p>
             )}
           </div>
 
@@ -186,16 +204,22 @@ export default function ContactForm() {
             <Button
               type="submit"
               disabled={isDisabled}
-              className={`bg-white text-black hover:bg-gray-800 rounded-md px-8 py-5 text-sm sm:text-base ${isDisabled ? "opacity-60 pointer-events-none" : ""
-                }`}
+              className={`bg-white text-black hover:bg-gray-800 rounded-md px-8 py-5 text-sm sm:text-base ${isDisabled ? "opacity-60 pointer-events-none" : ""}`}
             >
-              {submitting ? "Submitting..." : "Submit"}
+              {loading ? "Submitting..." : "Submit"}
             </Button>
           </div>
 
-          {submitted && (
-            <div role="status" className="mt-2 text-sm text-green-400">
-              Thank you — your message was received. We will get back to you soon.
+          {/* server messages */}
+          {serverMessage && (
+            <div role="status" className="mt-2 text-sm text-green-400 wrap-break-word">
+              {serverMessage}
+            </div>
+          )}
+
+          {submitError && (
+            <div role="alert" className="mt-2 text-sm text-yellow-300 wrap-break-word">
+              {submitError}
             </div>
           )}
         </form>

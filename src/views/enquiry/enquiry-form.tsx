@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -8,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select";
+import { useCreateEnquiry } from "@/hooks/use-create-enquiry";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -31,8 +33,27 @@ export default function EnquiryForm() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log(values);
+  const { createEnquiry, loading, error: submitError, success } = useCreateEnquiry();
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setServerMessage(null);
+    try {
+      const res = await createEnquiry({
+        fullName: values.fullName,
+        email: values.email,
+        telegram: values.telegram,
+        service: values.service,
+        website: values.website,
+        project: values.project,
+      });
+
+      setServerMessage(res?.message || "Enquiry submitted successfully.");
+      form.reset();
+    } catch (err) {
+      setServerMessage(null);
+      console.error("Enquiry submit error:", err);
+    }
   };
 
   return (
@@ -51,6 +72,7 @@ export default function EnquiryForm() {
                 <Input
                   {...field}
                   className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0"
+                  disabled={loading}
                 />
               </FormControl>
               <FormMessage className="text-red-400 text-xs" />
@@ -63,13 +85,12 @@ export default function EnquiryForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-sm">
-                Email Address
-              </FormLabel>
+              <FormLabel className="text-sm">Email Address</FormLabel>
               <FormControl>
                 <Input
                   {...field}
                   className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0"
+                  disabled={loading}
                 />
               </FormControl>
               <FormMessage className="text-red-400 text-xs" />
@@ -87,6 +108,7 @@ export default function EnquiryForm() {
                 <Input
                   {...field}
                   className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0"
+                  disabled={loading}
                 />
               </FormControl>
               <FormMessage className="text-red-400 text-xs" />
@@ -100,16 +122,16 @@ export default function EnquiryForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-sm">Service</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
+              <FormControl>
+                <Select onValueChange={field.onChange} value={field.value} disabled={loading}>
                   <SelectTrigger className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0 justify-end" />
-                </FormControl>
-                <SelectContent className="bg-(--color-dark-2) border-(--color-border-1) text-(--color-light-5)">
-                  <SelectItem value="marketing">Marketing</SelectItem>
-                  <SelectItem value="branding">Branding</SelectItem>
-                  <SelectItem value="web3">Web3 PR</SelectItem>
-                </SelectContent>
-              </Select>
+                  <SelectContent className="bg-(--color-dark-2) border-(--color-border-1) text-(--color-light-5)">
+                    <SelectItem value="marketing">Marketing</SelectItem>
+                    <SelectItem value="branding">Branding</SelectItem>
+                    <SelectItem value="web3">Web3 PR</SelectItem>
+                  </SelectContent>
+                </Select>
+              </FormControl>
               <FormMessage className="text-red-400 text-xs" />
             </FormItem>
           )}
@@ -125,6 +147,7 @@ export default function EnquiryForm() {
                 <Input
                   {...field}
                   className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0"
+                  disabled={loading}
                 />
               </FormControl>
             </FormItem>
@@ -142,6 +165,7 @@ export default function EnquiryForm() {
                   {...field}
                   className="bg-(--color-light-3) py-5 border-none rounded-none focus-visible:ring-0"
                   rows={4}
+                  disabled={loading}
                 />
               </FormControl>
               <FormMessage className="text-red-400 text-xs" />
@@ -152,11 +176,25 @@ export default function EnquiryForm() {
         <div className="pt-6">
           <Button
             type="submit"
+            disabled={loading}
             className="w-full rounded-full border-2 border-(--color-dark-3) bg-transparent hover:bg-(--color-light-9) hover:text-(--color-light-10) transition-all py-5 sm:py-6 text-sm font-semibold"
           >
-            SEND MY ENQUIRY
+            {loading ? "Sending..." : "SEND MY ENQUIRY"}
           </Button>
         </div>
+
+        {/* server messages */}
+        {serverMessage && (
+          <div className="mt-2 text-sm text-green-400 wrap-break-word">
+            {serverMessage}
+          </div>
+        )}
+
+        {submitError && (
+          <div className="mt-2 text-sm text-yellow-300 wrap-break-word">
+            {String(submitError)}
+          </div>
+        )}
       </form>
     </Form>
   );
