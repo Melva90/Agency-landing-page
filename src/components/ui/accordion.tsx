@@ -27,15 +27,15 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "group flex flex-1 items-center justify-between py-[1rem] text-[1rem] font-medium transition-all hover:no-underline",
+        "group flex flex-1 items-center justify-between py-4 text-[1rem] font-medium transition-all hover:no-underline",
         className
       )}
       {...props}
     >
       {children}
       <span className="ml-2 flex items-center">
-        <Plus className="h-[1rem] w-[1rem] text-(--color-light-1) transition-all duration-200 group-data-[state=open]:hidden" />
-        <Minus className="h-[1rem] w-[1rem] text-(--color-light-8) hidden transition-all duration-200 group-data-[state=open]:block" />
+        <Plus className="h-4 w-4 text-(--color-light-1) transition-all duration-200 group-data-[state=open]:hidden" />
+        <Minus className="h-4 w-4 text-(--color-light-8) hidden transition-all duration-200 group-data-[state=open]:block" />
       </span>
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
@@ -54,7 +54,7 @@ const AccordionContent = React.forwardRef<
     )}
     {...props}
   >
-    <div className="pb-[1rem]">{children}</div>
+    <div className="pb-4">{children}</div>
   </AccordionPrimitive.Content>
 ))
 AccordionContent.displayName = AccordionPrimitive.Content.displayName

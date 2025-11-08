@@ -1,106 +1,80 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import ClientMarquee from "./ClientMarquee";
 
 export default function Footer() {
-  const textRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    el.style.animationPlayState = "running";
-  }, []);
-
   return (
-    <footer className="font-host relative w-full text-white bg-linear-to-b from-(--color-dark-1) to-(--color-dark-2) pt-20 pb-12 overflow-hidden min-h-[screen]">
+    <footer className="font-host relative w-full text-(--color-light-5) bg-linear-to-b from-(--color-dark-1) to-(--color-dark-2) pt-20 pb-12 overflow-hidden min-h-[screen]">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 mb-20 z-10 relative">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Image
-              src="/assets/Ncgm-logo.png"
-              alt="NC Global Media"
-              width={32}
-              height={32}
-            />
+            <Image src="/assets/Ncgm-logo.png" alt="NC Global Media" width={32} height={32} />
             <h3 className="font-semibold text-lg">NC Global Media</h3>
           </div>
-          <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+          <p className="text-(--color-light-9) text-sm leading-relaxed max-w-xs">
             Building visibility and trust for the next-gen digital brands.
           </p>
         </div>
+
         <div className="lg:ml-3">
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-            <span className="text-white font-medium text-base">Navigation</span>
+            <span className="text-(--color-light-5) font-medium text-base">Navigation</span>
           </div>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            <li>About</li>
-            <li>Services</li>
-            <li>Events</li>
-            <li>Contact Us</li>
+          <ul className="space-y-2 text-(--color-light-5) text-sm">
+            <li><Link href="/" className="transition-colors">Home</Link></li>
+            <li><Link href="/404" className="transition-colors">Services</Link></li>
+            <li><Link href="/about-us" className="transition-colors">About</Link></li>
+            <li><Link href="/https://ncblockfiesta.com" className="transition-colors">Events</Link></li>
+            <li><Link href="/contact-us" className="transition-colors">Contact Us</Link></li>
           </ul>
         </div>
+
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-            <span className="text-white font-medium text-base">Insights</span>
+            <span className="text-(--color-light-5) font-medium text-base">Insights</span>
           </div>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            <li>Blogs</li>
-            <li>Case Studies</li>
+          <ul className="space-y-2 text-(--color-light-5) text-sm">
+            <li><Link href="/404" className="transition-colors">Blogs</Link></li>
+            <li><Link href="/404" className="transition-colors">Case Studies</Link></li>
           </ul>
         </div>
+
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-            <span className="text-white font-medium text-base">Socials</span>
+            <span className="text-(--color-light-5) font-medium text-base">Socials</span>
           </div>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            <li>X</li>
-            <li>LinkedIn</li>
-            <li>Facebook</li>
-            <li>Instagram</li>
+          <ul className="space-y-2 text-(--color-light-5) text-sm">
+            <li><a href="https://x.com/NC_GlobalMedia" target="_blank" rel="noreferrer">X</a></li>
+            <li><a href="https://www.linkedin.com/search/results/all/?fetchDeterministicClustersOnly=true&heroEntityKey=urn%3Ali%3Aorganization%3A86846181&keywords=nc%20global%20media%20&origin=RICH_QUERY_SUGGESTION&position=0&searchId=4d112d79-fee4-40b8-bf95-8ecf3c61ccfb&sid=Q_%2C&spellCorrectionEnabled=false" 
+            target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="/404" target="_blank" rel="noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/nc_global_media_" target="_blank" rel="noreferrer">Instagram</a></li>
           </ul>
         </div>
+
         <div>
           <div className="flex items-center gap-2 mb-6 lg:mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-            <span className="text-white font-medium text-base">Contact</span>
+            <span className="text-(--color-light-5) font-medium text-base">Contact</span>
           </div>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            <li>+91 87545 87656</li>
-            <li>info@ncglobalmedia.com</li>
+          <ul className="space-y-2 text-(--color-light-5) text-sm">
+            <li><a href="tel:+918754587656">+91 87545 87656</a></li>
+            <li><a href="mailto:info@ncglobalmedia.com">info@ncglobalmedia.com</a></li>
           </ul>
         </div>
       </div>
+
       <div className="border-t border-gray-800/50 relative z-10 mb-8" />
-      <div className="hidden lg:block absolute bottom-0 left-0 w-full overflow-hidden">
-        <div className="relative w-full h-72">
-          <div className="absolute bottom-0 left-0 w-full h-full bg-[linear-gradient(0deg,rgba(176,183,186,0.15)_0%,rgba(176,183,186,0)_100%)]"></div>
-          <div
-            ref={textRef}
-            className="absolute bottom-0 left-0 flex whitespace-nowrap text-[16rem] text-white tracking-tighter animate-marquee opacity-5 leading-none"
-          >
-            <span className="mx-10">NC GLOBAL MEDIA</span>
-            <span className="mx-10">NC GLOBAL MEDIA</span>
-            <span className="mx-10">NC GLOBAL MEDIA</span>
-            <span className="mx-10">NC GLOBAL MEDIA</span>
-          </div>
-        </div>
-      </div>
-      <div className="lg:hidden absolute bottom-0 left-0 w-full overflow-hidden">
-        <div className="relative w-full h-32">
-          <div className="absolute bottom-0 left-0 w-full h-full bg-[linear-gradient(0deg,rgba(176,183,186,0.15)_0%,rgba(176,183,186,0)_100%)]"></div>
-          <div className="absolute bottom-0 left-0 w-full flex justify-center text-6xl font-extrabold text-white opacity-5">
-            NC GLOBAL MEDIA
-          </div>
-        </div>
-      </div>
-      <div className="relative z-10 mt-80 flex flex-col md:flex-row items-center justify-between text-sm lg:text-base text-white/50 px-24">
+      
+      <ClientMarquee />
+
+      <div className="relative z-10 mt-80 flex flex-col md:flex-row items-center justify-between text-sm lg:text-base text-(--color-light-9) px-24">
         <p>© 2025 - Copyright</p>
         <p>© 2025 NC GLOBAL MEDIA All Rights Reserved</p>
-        <p>Privacy Policy</p>
+        <Link href="/privacy-policy">Privacy Policy</Link>
       </div>
     </footer>
   );

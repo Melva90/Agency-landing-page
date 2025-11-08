@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { LuSquareCheck } from "react-icons/lu";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { useRef } from "react";
 
 const caseStudies = [
   {
+    id: "degenx",
     image: "/assets/case-study1.png",
     client: "DegenX",
     category: "Token Marketing & PR",
@@ -20,6 +22,7 @@ const caseStudies = [
     ],
   },
   {
+    id: "metapaws",
     image: "/assets/case-study2.png",
     client: "MetaPaws Club",
     category: "NFT Branding & Social Media Strategy",
@@ -31,6 +34,7 @@ const caseStudies = [
     ],
   },
   {
+    id: "degenx2",
     image: "/assets/case-study1.png",
     client: "DegenX",
     category: "Token Marketing & PR",
@@ -45,6 +49,7 @@ const caseStudies = [
 
 export default function CaseStudy() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const containerVariants: any = {
     hidden: { opacity: 0 },
@@ -115,6 +120,11 @@ export default function CaseStudy() {
     window.addEventListener("mouseup", stopDragging);
   };
 
+
+  const handleCardClick = (id: string) => {
+    router.push(`/latest-casestudy?id=${id}`);
+  };
+
   return (
     <section className="w-full bg-white text-black px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden font-host">
       <motion.div
@@ -163,7 +173,7 @@ export default function CaseStudy() {
             </motion.div>
             <motion.p
               variants={itemVariants}
-              className="text-(--color-light-2) text-xs sm:text-sm max-w-xs sm:max-w-sm text-left lg:text-right mt-16 sm:mt-20 font-instrument"
+              className="text-(--color-light-2) text-xs sm:text-sm max-w-xs lg:max-w-60 sm:max-w-sm text-left lg:text-right mt-16 lg:mt-24 sm:mt-20 font-instrument"
             >
               Over 60+ global clients in DeFi, NFT, and Blockchain sectors.
             </motion.p>
@@ -184,7 +194,8 @@ export default function CaseStudy() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-50px" }}
                 whileHover="hover"
-                className="snap-start shrink-0 w-72 sm:w-88 md:w-104 lg:w-120 overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-xl transition-shadow duration-300"
+                className="snap-start shrink-0 w-72 sm:w-88 md:w-104 lg:w-120 overflow-hidden rounded-2xl transition-shadow duration-300 cursor-pointer"
+                onClick={() => handleCardClick(item.id)}
               >
                 <motion.div variants={imageVariants} whileHover="hover" className="overflow-hidden">
                   <Image
