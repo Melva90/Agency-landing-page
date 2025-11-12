@@ -39,7 +39,7 @@ export default function CryptoMarketing() {
   };
 
   return (
-    <section className="font-host w-full bg-white text-black px-6 md:px-12 lg:px-20 py-12 md:py-16 overflow-hidden">
+    <section className="font-host w-full bg-white text-black px-6 md:px-12 lg:px-20 py-12 md:py-16 overflow-hidden mt-20 mb-20">
       <style jsx>{`
         @keyframes star-glow {
           0% {
@@ -156,7 +156,7 @@ export default function CryptoMarketing() {
                 <span className="text-sm sm:text-base font-normal">{stat.label}</span>
               </div>
               <Separator className="bg-gray-300 mb-2" />
-              <h3 className="text-3xl sm:text-2xl md:text-2xl font-semibold group-hover:text-(--color-secondary) transition-colors duration-300">
+              <h3 className="text-3xl sm:text-2xl md:text-2xl lg:text-5xl font-medium group-hover:text-(--color-secondary) transition-colors duration-300">
                 {stat.value}
               </h3>
             </motion.div>

@@ -1,4 +1,3 @@
-// generic error response shape used in hooks
 export type ErrorResponse = {
   message: string;
   status?: number;
@@ -13,9 +12,8 @@ export type ContactRequest = {
 };
 
 export type ContactResponse = {
-  // adjust to match your backend: id/createdAt/message/etc.
   success: boolean;
   message: string;
-  id?: string;         // optional created resource id
-  createdAt?: string;  // optional timestamp
+  id?: string;         
+  createdAt?: string;
 };

@@ -38,7 +38,7 @@ export default function AboutSection() {
       viewport={{ once: true, amount: 0.2 }}
       className="font-host relative w-full min-h-screen flex flex-col items-center justify-center bg-white text-black overflow-hidden px-5 sm:px-8 py-10"
     >
-      <motion.div variants={revealText} className="w-full">
+      <motion.div variants={revealText} className="max-w-screen">
         <TagMarquee />
       </motion.div>
       <motion.div variants={staggerContainer} className="max-w-7xl w-full">

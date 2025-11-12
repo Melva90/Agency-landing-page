@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectTrigger, SelectContent, SelectItem } from "@/components/ui/select";
+import toast from "react-hot-toast";
 import { useCreateEnquiry } from "@/hooks/use-create-enquiry";
 
 const formSchema = z.object({
@@ -38,6 +39,9 @@ export default function EnquiryForm() {
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setServerMessage(null);
+
+    const loadingToast = toast.loading("Sending enquiry...");
+
     try {
       const res = await createEnquiry({
         fullName: values.fullName,
@@ -48,11 +52,23 @@ export default function EnquiryForm() {
         project: values.project,
       });
 
-      setServerMessage(res?.message || "Enquiry submitted successfully.");
-      form.reset();
-    } catch (err) {
-      setServerMessage(null);
+      toast.dismiss(loadingToast);
+
+      if (res?.error || (res && res.success === false)) {
+        const message = res?.error || res?.message || "Failed to send enquiry";
+        toast.error(message);
+        setServerMessage(null);
+      } else {
+        const message = res?.message || "Enquiry submitted successfully.";
+        toast.success(message);
+        setServerMessage(message);
+        form.reset();
+      }
+    } catch (err: any) {
+      toast.dismiss(loadingToast);
+      toast.error("Network error. Please try again.");
       console.error("Enquiry submit error:", err);
+      setServerMessage(null);
     }
   };
 
@@ -183,7 +199,6 @@ export default function EnquiryForm() {
           </Button>
         </div>
 
-        {/* server messages */}
         {serverMessage && (
           <div className="mt-2 text-sm text-green-400 wrap-break-word">
             {serverMessage}

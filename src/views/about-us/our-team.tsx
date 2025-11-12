@@ -98,7 +98,7 @@ export default function OurTeam() {
               whileHover={{ scale: 1.02 }}
             >
               <motion.div
-                className="relative w-full h-60 aspect-square bg-cyan-400/15 shadow-md transition-all duration-500 transform rounded-none 
+                className="relative w-full h-70 aspect-square bg-(--color-bg-5) shadow-md transition-all duration-500 transform rounded-none 
                            group-hover:rounded-tr-xl group-hover:rounded-br-xl group-hover:-translate-y-2 overflow-visible"
               >
                 <motion.div
@@ -112,7 +112,7 @@ export default function OurTeam() {
                     alt={member.name}
                     width={160}
                     height={180}
-                    className="absolute bottom-0 left-1/2 lg:left-[-20%] -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 
+                    className="absolute bottom-0 left-1/2 lg:left-[-20%] lg:w-50 lg:h-60 -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 
                                grayscale group-hover:grayscale-0 transition-all duration-500"
                   />
                   <div

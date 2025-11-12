@@ -1,4 +1,3 @@
-// src/hooks/use-create-enquiry.ts
 import { useCallback, useState } from "react";
 import axios, { AxiosResponse } from "axios";
 
@@ -31,7 +30,6 @@ export function useCreateEnquiry() {
     const bodyString = JSON.stringify(payload);
 
     try {
-      // 1) Primary attempt — axios POST with application/json (closest to curl)
       try {
         const res: AxiosResponse = await axios.post(API_URL, payload, {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -44,7 +42,6 @@ export function useCreateEnquiry() {
         if (isJsonContentType(ct)) {
           if (res.status >= 200 && res.status < 300) {
             const body = res.data;
-            // dispatch created event
             try {
               if (typeof window !== "undefined") {
                 window.dispatchEvent(new CustomEvent("enquiry:created", { detail: body.enquiry || body }));
@@ -59,14 +56,11 @@ export function useCreateEnquiry() {
             throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
           }
         }
-        // if not JSON, fallthrough to retry
         console.warn("[useCreateEnquiry] primary axios responded non-JSON, will retry with text/plain");
       } catch (firstErr: unknown) {
         console.warn("[useCreateEnquiry] primary axios failed:", firstErr instanceof Error ? firstErr.message : firstErr);
-        // continue to fallback attempts
       }
 
-      // 2) Retry with text/plain to avoid preflight (send JSON string)
       try {
         const res2: AxiosResponse = await axios.request({
           url: API_URL,
@@ -101,19 +95,18 @@ export function useCreateEnquiry() {
         console.warn("[useCreateEnquiry] text/plain axios attempt failed:", secondErr instanceof Error ? secondErr.message : secondErr);
       }
 
-      // 3) Fallback: navigator.sendBeacon with application/json blob
       if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
         try {
           const blob = new Blob([bodyString], { type: "application/json" });
           const ok = navigator.sendBeacon(API_URL, blob);
           console.info("[useCreateEnquiry] sendBeacon returned:", ok);
           if (ok) {
-            // optimistic success — no server response available
+
             setSuccess(true);
-            // try to notify table with minimal detail (we didn't get created id, so include payload)
+            
             try {
               if (typeof window !== "undefined") {
-                // include a timestamp so table can at least display
+          
                 window.dispatchEvent(new CustomEvent("enquiry:created", { detail: { ...payload, createdAt: new Date().toISOString() } }));
               }
             } catch (evErr) {
