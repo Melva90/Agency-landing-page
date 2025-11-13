@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function HeroSection({ image, title }: { image: string; title: string }) {
   return (
-    <section className="font-host relative w-full min-h-screen flex flex-col items-center justify-center text-center bg-black text-white overflow-hidden">
+    <section className="font-host relative w-full min-h-250 flex flex-col items-center justify-center text-center bg-black text-white overflow-hidden">
       <div className="relative z-10 flex flex-col items-center justify-center px-6 translate-y-8">
         <div className="inline-block mb-8 px-5 py-1.5 border border-(--color-dark-3) text-(--color-light-1) rounded-full text-sm tracking-wide">
           Case Study
@@ -14,7 +14,7 @@ export default function HeroSection({ image, title }: { image: string; title: st
             alt="Case study hero"
             width={700}
             height={350}
-            className="w-full h-auto rounded-2xl shadow-xl object-cover"
+            className="w-full h-80 rounded-2xl shadow-xl object-cover"
             priority
           />
         </div>

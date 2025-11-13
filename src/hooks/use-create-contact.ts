@@ -1,4 +1,3 @@
-// src/hooks/use-create-contact.ts
 import { useCallback, useState } from "react";
 import axios, { AxiosResponse } from "axios";
 
@@ -32,7 +31,7 @@ export function useCreateContact() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        withCredentials: false, // set true if backend requires cookies
+        withCredentials: false,
         timeout: 10000,
         validateStatus: () => true,
       });
@@ -48,16 +47,13 @@ export function useCreateContact() {
         throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
       }
 
-      // res.data expected: { message: "...", contact: { ... } }
       const body = res.data;
 
-      // Dispatch a global event so any listening component (table) can refresh
       try {
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("contact:created", { detail: body.contact }));
         }
       } catch (evErr) {
-        // non-fatal — still return success
         console.warn("Failed to dispatch contact:created event", evErr);
       }
 

@@ -39,7 +39,7 @@ const IndexPage = () => {
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
-        <MaxWidthWrapper>
+        <MaxWidthWrapper className="max-w-full">
           <AboutSection />
         </MaxWidthWrapper>
       </motion.div>

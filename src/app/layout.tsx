@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Host_Grotesk, Instrument_Sans } from "next/font/goog
 import "./globals.css";
 import Header from "@/components/header/header"; 
 import Footer from "@/components/footer/footer";
-
+import { Toaster } from "react-hot-toast"; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +14,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
@@ -44,6 +43,15 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
+
+        <Toaster 
+          position="top-right" 
+          toastOptions={{
+            style: { background: "#222", color: "#fff", borderRadius: "8px" },
+            success: { iconTheme: { primary: "#22c55e", secondary: "#111" } },
+            error: { iconTheme: { primary: "#ef4444", secondary: "#111" } },
+          }}
+        />
       </body>
     </html>
   );

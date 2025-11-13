@@ -1,4 +1,3 @@
-// src/app/contact/ContactForm.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -7,10 +6,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useCreateContact } from "@/hooks/use-create-contact";
+import toast from "react-hot-toast";
 
 type Values = {
   name: string;
-  contact: string; // local field (maps to telegramOrWhatsapp)
+  contact: string; 
   email: string;
   message: string;
 };
@@ -83,6 +83,8 @@ export default function ContactForm() {
 
     if (!validateAll()) return;
 
+    const loadingToast = toast.loading("Submitting...");
+
     try {
       const res = await createContact({
         name: values.name,
@@ -91,13 +93,23 @@ export default function ContactForm() {
         message: values.message,
       });
 
-      // Normal server response (when backend returns JSON with message)
-      if (res?.message) {
+      toast.dismiss(loadingToast);
+
+      if (res?.error || (res && res.success === false)) {
+        const message = res?.error || res?.message || "Failed to submit contact.";
+        toast.error(message);
+        setServerMessage(null);
+      } else if (res?.message) {
+        toast.success(res.message);
         setServerMessage(res.message);
       } else if (res?.fallback === "beacon") {
-        setServerMessage("Submitted (sent via beacon fallback). It may appear in DB shortly.");
+        const msg = "Submitted (sent via beacon fallback). It may appear in DB shortly.";
+        toast.success(msg);
+        setServerMessage(msg);
       } else {
-        setServerMessage("Submitted successfully.");
+        const msg = "Submitted successfully.";
+        toast.success(msg);
+        setServerMessage(msg);
       }
 
       setSubmitted(true);
@@ -105,7 +117,8 @@ export default function ContactForm() {
       setTouched({});
       setErrors({});
     } catch (err) {
-      // createContact sets error state; just ensure UI shows it
+      toast.dismiss(loadingToast);
+      toast.error("Network error. Please try again.");
       console.error("Contact submit failed:", err);
     }
   };
@@ -118,7 +131,7 @@ export default function ContactForm() {
         <div className="hidden lg:block absolute left-0 top-20 h-[75%] w-2 bg-white" />
         <div className="mt-4 lg:mt-10">
           <p className="text-sm sm:text-base text-(--color-dark-5) leading-relaxed max-w-xs">
-            Let’s turn your blockchain vision into a <br className="hidden sm:block" /> global brand story.
+            Let’s turn your blockchain vision into a  global brand story.
           </p>
         </div>
         <div className="mt-8 lg:mb-10">
@@ -129,10 +142,10 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-center items-start w-full lg:w-[45%] px-6 sm:px-10 lg:px-16 py-10">
-        <h1 className="text-5xl sm:text-6xl text-(--color-light-2) md:text-7xl lg:text-7xl font-light tracking-[0.2em] mb-8">
-          MARKET <br />
-          READY
+      <div className="font-host flex flex-col justify-center items-start w-full lg:w-[45%] px-6 sm:px-10 lg:px-16 py-10">
+        <h1 className="text-5xl sm:text-6xl text-(--color-light-11) md:text-7xl lg:text-8xl font-normal  mb-8">
+          Market <br />
+          Ready
         </h1>
 
         <form className="w-full max-w-md space-y-5" onSubmit={handleSubmit} noValidate>
@@ -143,9 +156,10 @@ export default function ContactForm() {
               value={values.name}
               onChange={handleChange("name")}
               onBlur={handleBlur("name")}
-              className="border-(--color-light-4) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="border-(--color-light-11) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
               aria-invalid={!!errors.name}
               aria-describedby={errors.name ? "err-name" : undefined}
+              disabled={isDisabled}
             />
             {errors.name && touched.name && (
               <p id="err-name" className="mt-1 text-xs text-red-500">{errors.name}</p>
@@ -159,9 +173,10 @@ export default function ContactForm() {
               value={values.contact}
               onChange={handleChange("contact")}
               onBlur={handleBlur("contact")}
-              className="border-(--color-light-4) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="border-(--color-light-11) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
               aria-invalid={!!errors.contact}
               aria-describedby={errors.contact ? "err-contact" : undefined}
+              disabled={isDisabled}
             />
             {errors.contact && touched.contact && (
               <p id="err-contact" className="mt-1 text-xs text-red-500">{errors.contact}</p>
@@ -175,9 +190,10 @@ export default function ContactForm() {
               value={values.email}
               onChange={handleChange("email")}
               onBlur={handleBlur("email")}
-              className="border-(--color-light-4) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="border-(--color-light-11) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "err-email" : undefined}
+              disabled={isDisabled}
             />
             {errors.email && touched.email && (
               <p id="err-email" className="mt-1 text-xs text-red-500">{errors.email}</p>
@@ -191,9 +207,10 @@ export default function ContactForm() {
               value={values.message}
               onChange={handleChange("message")}
               onBlur={handleBlur("message")}
-              className="border-(--color-light-4) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="border-(--color-light-11) text-(--color-light-5) py-4 sm:py-5 focus-visible:ring-0 focus-visible:ring-offset-0"
               aria-invalid={!!errors.message}
               aria-describedby={errors.message ? "err-message" : undefined}
+              disabled={isDisabled}
             />
             {errors.message && touched.message && (
               <p id="err-message" className="mt-1 text-xs text-red-500">{errors.message}</p>
@@ -204,13 +221,12 @@ export default function ContactForm() {
             <Button
               type="submit"
               disabled={isDisabled}
-              className={`bg-white text-black hover:bg-gray-800 rounded-md px-8 py-5 text-sm sm:text-base ${isDisabled ? "opacity-60 pointer-events-none" : ""}`}
+              className={`bg-white text-black hover:bg-(--color-light-1) rounded-md px-8 py-5 text-sm sm:text-base ${isDisabled ? "opacity-60 pointer-events-none" : ""}`}
             >
               {loading ? "Submitting..." : "Submit"}
             </Button>
           </div>
-
-          {/* server messages */}
+          
           {serverMessage && (
             <div role="status" className="mt-2 text-sm text-green-400 wrap-break-word">
               {serverMessage}
@@ -225,7 +241,7 @@ export default function ContactForm() {
         </form>
       </div>
 
-      <div className="relative w-full lg:w-[27%] h-64 sm:h-80 md:h-100 lg:h-auto">
+      <div className="relative w-full lg:w-[20%] h-64 sm:h-80 md:h-100 lg:h-160 rounded-2xl overflow-hidden lg:mt-10">
         <Image
           src="/assets/contact2.png"
           alt="Ready Section Background"

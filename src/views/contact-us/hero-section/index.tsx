@@ -14,7 +14,7 @@ export default function ContactHero() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <MaxWidthWrapper className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-1 items-start w-full px-6 sm:px-10 lg:px-10 py-16 sm:py-20 lg:mt-20">
+      <MaxWidthWrapper className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-1 items-start w-full px-6 sm:px-10 lg:px-10 py-16 sm:py-20 lg:mt-40 lg:mb-20 max-w-440">
         <motion.div
           className="flex flex-col justify-between h-full"
           initial={{ y: 6, opacity: 0 }}
@@ -120,7 +120,7 @@ export default function ContactHero() {
               alt="Contact background"
               width={800}
               height={400}
-              className="w-full h-auto object-cover rounded-xl"
+              className="w-180 h-70 object-cover rounded-xl"
               priority
             />
           </motion.div>
@@ -133,7 +133,7 @@ export default function ContactHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.08 }}
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <ContactForm />
         </div>
       </motion.div>

@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   return (
     <section className="font-instrument min-h-screen w-full flex items-center justify-center bg-(--color-dark-1) text-white font-host text-center">
       <MaxWidthWrapper>
-        <p className="text-(--color-light-2) text-sm sm:text-base mb-4 sm:mb-6 mt-10 sm:mt-16 lg:mt-20">
+        <p className="text-(--color-light-5) text-sm sm:text-base mb-4 sm:mb-6 mt-10 sm:mt-16 lg:mt-20">
           This page isn’t here.
         </p>
         <div className="relative flex items-center justify-center mb-6 sm:mb-8">
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
             <span className="text-white">4</span>
           </h1>
         </div>
-        <div className="border border-(--color-light-4)/40 rounded-lg px-5 sm:px-8 py-3 sm:py-5 md:py-6 max-w-xs sm:max-w-md md:max-w-lg mx-auto text-(--color-light-1) text-[11px] sm:text-sm leading-relaxed">
+        <div className="border border-(--color-light-1)/40 rounded-lg px-5 sm:px-8 py-3 sm:py-5 md:py-6 max-w-xs sm:max-w-md md:max-w-lg mx-auto text-(--color-light-1) text-[11px] sm:text-sm leading-relaxed">
           Oops! The link may be broken or moved.
           <br />
           Try one of the options below or email us if you need help.
