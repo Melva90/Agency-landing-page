@@ -14,9 +14,9 @@ export default function ContactHero() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
     >
-      <MaxWidthWrapper className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-1 items-start w-full px-6 sm:px-10 lg:px-10 py-16 sm:py-20 lg:mt-40 lg:mb-20 max-w-440">
+      <MaxWidthWrapper className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-1 items-start w-full px-6 sm:px-10 lg:px-10 py-16 sm:py-20 lg:mt-40 lg:mb-20 lg:max-w-300">
         <motion.div
-          className="flex flex-col justify-between h-full"
+          className="flex flex-col justify-between h-full"  
           initial={{ y: 6, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.45, ease: "easeOut" }}
@@ -75,7 +75,7 @@ export default function ContactHero() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.45, delay: 0.06 }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 text-sm sm:text-base">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-15 text-sm sm:text-base">
             <div>
               <h3 className="font-medium mb-2">Email</h3>
               <p className="text-(--color-light-1)">hello@ncglobalmedia.com</p>

@@ -5,17 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, Variants } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-
-const logos = [
-  "/assets/trusted-logo1.png",
-  "/assets/trusted-logo2.png",
-  "/assets/trusted-logo3.png",
-  "/assets/trusted-logo4.png",
-  "/assets/trusted-logo5.png",
-  "/assets/trusted-logo6.png",
-  "/assets/trusted-logo7.png",
-  "/assets/trusted-logo8.png",
-];
+import usePartnersLogo from "@/hooks/use-partners-logo";
+import { adminImageUrl } from "../../../utils/image";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -65,6 +56,16 @@ export default function Trusted() {
     threshold: 0.1,
   });
 
+  const { data: partners, loading, error } = usePartnersLogo();
+
+
+  if (partners) {
+    console.log(
+      "partner image urls:",
+      partners.map((p) => adminImageUrl(p.image))
+    );
+  }
+
   return (
     <section className="font-host w-full bg-white text-(--color-light-6) px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden">
       <motion.div
@@ -74,6 +75,7 @@ export default function Trusted() {
         variants={containerVariants}
         className="max-w-7xl mx-auto"
       >
+
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -98,6 +100,7 @@ export default function Trusted() {
               Over 65+ global clients across DeFi, NFT, and blockchain
             </motion.p>
           </motion.div>
+
           <motion.div
             variants={itemVariants}
             initial="hidden"
@@ -138,30 +141,76 @@ export default function Trusted() {
             />
           </motion.div>
         </motion.div>
+
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5 md:gap-6 lg:gap-3"
         >
-          {logos.map((logo, i) => (
-            <motion.div
-              key={i}
-              variants={logoVariants}
-              initial="hidden"
-              animate={inView ? "visible" : "hidden"}
-              whileHover="hover"
-              className="flex items-center justify-center border border-gray-300 rounded-xl h-24 sm:h-32 md:h-40 lg:h-48 bg-white hover:shadow-md transition-all cursor-pointer"
-            >
-              <Image
-                src={logo}
-                alt={`logo-${i + 1}`}
-                width={100}
-                height={60}
-                className="object-contain"
+
+          {loading &&
+            Array.from({ length: 8 }).map((_, i) => (
+              <motion.div
+                key={`skel-${i}`}
+                variants={logoVariants}
+                initial="hidden"
+                animate={inView ? "visible" : "hidden"}
+                whileHover="hover"
+                className="flex items-center justify-center border border-gray-300 rounded-xl h-24 sm:h-32 md:h-40 lg:h-48 bg-white hover:shadow-md transition-all cursor-pointer"
+              >
+                <div className="w-24 h-10 bg-gray-200 animate-pulse rounded" />
+              </motion.div>
+            ))}
+
+          {error && (
+            <div className="col-span-full text-red-500">
+              Failed to load partners — {String(error)}
+            </div>
+          )}
+
+          {!loading &&
+            partners?.map((p, i) => {
+              if (!p.image) return null;
+
+              const src = adminImageUrl(p.image);
+              const alt = p.altText ?? `logo-${i + 1}`;
+
+              return (
+                <motion.div
+                  key={p.id ?? i}
+                  variants={logoVariants}
+                  initial="hidden"
+                  animate={inView ? "visible" : "hidden"}
+                  whileHover="hover"
+                  className="flex items-center justify-center border border-gray-300 rounded-xl h-24 sm:h-32 md:h-40 lg:h-48 bg-white hover:shadow-md transition-all cursor-pointer"
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    width={100}
+                    height={60}
+                    className="object-contain"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).style.display =
+                        "none";
+                    }}
+                  />
+                </motion.div>
+              );
+            })}
+
+          {!loading && (!partners || partners.length === 0) &&
+            Array.from({ length: 6 }).map((_, i) => (
+              <motion.div
+                key={`empty-${i}`}
+                variants={logoVariants}
+                initial="hidden"
+                animate={inView ? "visible" : "hidden"}
+                whileHover="hover"
+                className="flex items-center justify-center border border-gray-300 rounded-xl h-24 sm:h-32 md:h-40 lg:h-48 bg-white hover:shadow-md transition-all cursor-pointer"
               />
-            </motion.div>
-          ))}
+            ))}
         </motion.div>
       </motion.div>
     </section>

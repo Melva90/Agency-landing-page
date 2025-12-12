@@ -24,7 +24,7 @@ const Index = () => {
   };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden text-white">
+    <div className="relative w-full overflow-hidden text-white">
       <video
         autoPlay
         loop
@@ -40,7 +40,7 @@ const Index = () => {
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <section className="relative z-10 flex flex-col items-center justify-center text-center min-h-screen px-6 lg:mt-10 overflow-hidden">
+      <section className="relative z-10 flex flex-col h-200 items-center justify-center text-center min-h-screen px-6 lg:mt-10 overflow-hidden">
         <motion.div
           className="absolute w-160 h-160 bg-cyan-500/10 rounded-full blur-[160px] -z-10"
           animate={{

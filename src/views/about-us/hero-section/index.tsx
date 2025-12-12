@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const Index = () => {
   return (
-    <section className="relative w-full min-h-screen overflow-hidden flex flex-col lg:flex-row items-center justify-between font-host text-white px-6 sm:px-10 lg:px-20 py-10 lg:py-0">
+    <section className="relative w-full min-h-screen overflow-hidden flex flex-col lg:flex-row items-center justify-between font-host lg:h-200 text-white px-6 sm:px-10 lg:px-20 py-10 lg:py-0">
       <motion.video
         autoPlay
         loop

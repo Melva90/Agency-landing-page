@@ -6,7 +6,7 @@ import MaxWidthWrapper from "@/components/max-width-wrapper";
 
 export default function NotFoundPage() {
   return (
-    <section className="font-instrument min-h-screen w-full flex items-center justify-center bg-(--color-dark-1) text-white font-host text-center">
+    <section className="font-instrument min-h-screen w-full flex items-center justify-center bg-(--color-dark-1) text-white lg:h-250 font-host text-center">
       <MaxWidthWrapper>
         <p className="text-(--color-light-5) text-sm sm:text-base mb-4 sm:mb-6 mt-10 sm:mt-16 lg:mt-20">
           This page isn’t here.

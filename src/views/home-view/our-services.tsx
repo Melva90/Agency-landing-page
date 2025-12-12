@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -157,12 +158,16 @@ export default function OurServices() {
                   {service.desc}
                 </p>
               </div>
+
               <div className="flex justify-center mt-6">
                 <Button
+                  asChild
                   variant="outline"
                   className="w-[90%] justify-center border border-white/25 bg-transparent text-(--color-light-5) hover:border-primary hover:text-primary text-sm sm:text-base"
                 >
-                  {service.button} <ArrowUpRight className="w-4 h-4 ml-2" />
+                  <Link href={`/enquiry?service=${encodeURIComponent(service.title)}`}>
+                    {service.button} <ArrowUpRight className="w-4 h-4 ml-2" />
+                  </Link>
                 </Button>
               </div>
               <div className="flex flex-wrap justify-start gap-2 sm:gap-3 mt-5 sm:mt-6">

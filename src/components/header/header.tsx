@@ -22,7 +22,7 @@ const Header = () => {
             priority
           />
         </div>
-        <nav className="flex lg:gap-6 2xl:gap-18">
+        <nav className="flex lg:gap-8 2xl:gap-18">
           {["Home", "Services", "About", "Events", "Contact Us"].map((item) => {
             let href = "#";
             if (item === "About") href = "/about-us";

@@ -5,57 +5,76 @@ import { useSearchParams, useRouter } from "next/navigation";
 import HeroSection from "./hero-section";
 import CaseStudyContent from "./casestudy-content";
 import MaxWidthWrapper from "@/components/max-width-wrapper";
-
-const caseStudies = [
-  {
-    id: "degenx",
-    image: "/assets/case-study1.png",
-    client: "DegenX",
-    category: "Token Marketing & PR",
-    title: "From zero to 52K engaged members in 8 weeks",
-    overview:
-      "DegenX is a utility token focused on sustainable ecosystem growth. We helped them launch and scale a thriving crypto community through data-driven marketing and storytelling.",
-  },
-  {
-    id: "metapaws",
-    image: "/assets/case-study2.png",
-    client: "MetaPaws Club",
-    category: "NFT Branding & Social Media Strategy",
-    title: "Creating viral NFT brand engagement that sold 8K NFTs",
-    overview:
-      "MetaPaws Club is an NFT collection celebrating the crypto dog culture. We developed branding, content strategy, and organic social growth to scale community adoption.",
-  },
-  {
-    id: "degenx2",
-    image: "/assets/case-study1.png",
-    client: "DegenX",
-    category: "Token Marketing & PR",
-    title: "How DegenX achieved 1M+ impressions in 10 days",
-    overview:
-      "A deep dive into how DegenX’s influencer campaigns and PR created massive pre-launch traction and token sell-out success.",
-  },
-];
+import { getCaseStudyById } from "@/hooks/use-get-case-studies";
+import { adminImageUrl } from "../../../utils/image";
+import { extractBodyHtml } from "../../../utils/content";
 
 export default function CaseStudyClient() {
   const params = useSearchParams();
   const router = useRouter();
-  const id = params.get("id");
-  const [data, setData] = useState<any>(null);
+  const idParam = params.get("id");
+
+  const [data, setData] = useState<any | null>(null);
+  const [loading, setLoading] = useState<boolean>(!!idParam);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const caseData = caseStudies.find((c) => c.id === id);
-    if (!caseData) {
+    if (!idParam) {
       router.push("/404");
-    } else {
-      setData(caseData);
+      return;
     }
-  }, [id, router]);
 
+    const id = Number(idParam);
+    if (Number.isNaN(id)) {
+      router.push("/404");
+      return;
+    }
+
+    let mounted = true;
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await getCaseStudyById(id);
+        const cs = res && typeof res === "object" && "data" in res ? res.data : res;
+
+        if (!cs) {
+          if (mounted) router.push("/404");
+          return;
+        }
+        const rawThumbnail = cs?.thumbnail ?? null;
+        const built = rawThumbnail ? adminImageUrl(String(rawThumbnail)) : "";
+        if (rawThumbnail && !built) {
+          console.warn(
+            `casestudy-client: thumbnail present in DB but adminImageUrl returned empty. thumbnail: ${rawThumbnail}`
+          );
+        }
+
+        const _thumbnailUrl = built || null;
+
+        const contentBody = extractBodyHtml(cs?.content ?? "");
+
+        if (mounted) setData({ ...cs, _thumbnailUrl, contentBody });
+      } catch (err: any) {
+        console.error("Failed to load case study:", err);
+        if (mounted) setError("Failed to load case study");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, [idParam, router]);
+
+  if (loading) return <div className="py-24 text-center">Loading case study…</div>;
+  if (error) return <div className="py-24 text-center text-red-500">{error}</div>;
   if (!data) return null;
 
   return (
     <>
-      <HeroSection image={data.image} title={data.title} />
+      <HeroSection image={data._thumbnailUrl ?? null} title={data.title ?? "Case Study"} />
       <MaxWidthWrapper>
         <CaseStudyContent data={data} />
       </MaxWidthWrapper>

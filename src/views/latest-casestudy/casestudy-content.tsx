@@ -2,19 +2,34 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Rocket, Users, Zap, TrendingUp } from "lucide-react"; 
+import { Rocket, Users, Zap, TrendingUp } from "lucide-react";
+import { adminImageUrl } from "../../../utils/image";
+
+function isValidImageSrc(src?: string | null) {
+  if (!src) return false;
+  const s = String(src).trim();
+  if (!s) return false;
+  return /^https?:\/\//i.test(s) || s.startsWith("/");
+}
 
 export default function CaseStudyContent({ data }: { data: any }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [showMainImage, setShowMainImage] = useState(true);
+
+  const servicesFromDb = Array.isArray(data.CaseStudyService) ? data.CaseStudyService : [];
+  const teamFromDb = Array.isArray(data.CaseStudyTeamMember) ? data.CaseStudyTeamMember : [];
 
   const services = [
-    { icon: Rocket, text: "Web3 Growth Strategy" },
-    { icon: Users, text: "NFT Launch" },
-    { icon: Zap, text: "Community Development Plan" },
-    { icon: TrendingUp, text: "Token Launch Strategy" },
+    { icon: Rocket, text: servicesFromDb[0]?.name ?? "Web3 Growth Strategy" },
+    { icon: Users, text: servicesFromDb[1]?.name ?? "NFT Launch" },
+    { icon: Zap, text: servicesFromDb[2]?.name ?? "Community Development Plan" },
+    { icon: TrendingUp, text: servicesFromDb[3]?.name ?? "Token Launch Strategy" },
   ];
+
+  const thumbnailRaw = data?._thumbnailUrl ?? (data?.thumbnail ? adminImageUrl(data.thumbnail) : "");
+  const thumbnail = isValidImageSrc(thumbnailRaw) ? thumbnailRaw : null;
 
   return (
     <section className="relative w-full bg-white text-black font-host py-24 overflow-hidden">
@@ -67,6 +82,7 @@ export default function CaseStudyContent({ data }: { data: any }) {
               </div>
             </div>
           </aside>
+
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -83,8 +99,11 @@ export default function CaseStudyContent({ data }: { data: any }) {
             />
             <div id="overview">
               <h2 className="font-host text-2xl font-medium mb-3 mt-20">Overview</h2>
-              <p className="text-(--color-light-2) font-instrument leading-relaxed text-2xl">{data?.overview}</p>
+              <p className="text-(--color-light-2) font-instrument leading-relaxed text-2xl">
+                {data?.overview ?? ""}
+              </p>
             </div>
+
             <div id="services">
               <h2 className="text-2xl font-host font-medium mb-5">Services provided</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
@@ -101,80 +120,76 @@ export default function CaseStudyContent({ data }: { data: any }) {
                 ))}
               </div>
             </div>
-            <div id="challenge">
-              <h2 className="text-2xl font-medium font-host mb-3">Challenge</h2>
-              <ul className="list-disc pl-6 text-(--color-light-2) font-instrument space-y-2 text-2xl">
-                <li>Managed users new to Web3, delaying mainstream reach.</li>
-                <li>Had to grow a community from zero to 50,000+ members pre-launch.</li>
-                <li>Limited budget & minimal influencer presence.</li>
-                <li>Turned complex crypto mission into measurable growth metrics.</li>
-              </ul>
-            </div>
-            <div id="objective">
-              <h2 className="text-2xl font-medium font-host mb-3">Objective</h2>
-              <ul className="list-disc pl-6 text-(--color-light-2) font-instrument space-y-2 text-2xl">
-                <li>Engage 50,000+ members pre-launch.</li>
-                <li>Build a viral community activation campaign.</li>
-                <li>Convert 60% into active advocates post-launch.</li>
-              </ul>
-            </div>
+
             <div id="whatwedid">
               <h2 className="text-2xl font-medium font-host mb-3">What We Did</h2>
-              <p className="text-(--color-light-2) font-instrument space-y-2 text-2xl leading-relaxed">
-                We crafted a storytelling campaign around the “why” behind {data?.client}. Through influencer partnerships,
-                data-driven marketing, and consistent engagement, we transformed early interest into a loyal and active community.
-              </p>
-            </div>
-            <div id="results">
-              <h2 className="text-2xl font-medium font-host mb-3">Results</h2>
-              <ul className="list-disc pl-6 text-(--color-light-2) font-instrument space-y-2 text-2xl">
-                <li>Community grew from 0 → 52,000 in 8 weeks.</li>
-                <li>Launch page conversion +64%.</li>
-                <li>10,000+ organic weekly interactions.</li>
-                <li>Discord & Telegram up 250%.</li>
-                <li>3.8× higher daily engagement after visuals.</li>
-              </ul>
-            </div>
-            <div className="w-full h-100 flex justify-center py-8">
-              <Image
-                src={data?.image}
-                alt={data?.client}
-                width={780}
-                height={360}
-                className="rounded-lg "
+              <div
+                className="text-(--color-light-2) font-instrument space-y-2 text-2xl leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: data.contentBody ?? data.content ?? "" }}
               />
             </div>
-            <div id="whyitworked">
-              <h2 className="text-2xl font-medium font-host mb-3">Why It Worked</h2>
-              <ul className="list-disc pl-6 text-(--color-light-2) font-instrument space-y-2 text-2xl">
-                <li>Mission-driven values and strong community psychology.</li>
-                <li>Visual-first storytelling simplified complex concepts.</li>
-                <li>Consistent brand communication across channels.</li>
-                <li>Agile feedback loop for optimization.</li>
-              </ul>
+
+            <div className="w-full h-100 flex justify-center py-8">
+              {thumbnail && showMainImage ? (
+                <Image
+                  src={thumbnail}
+                  alt={data.title ?? data.client ?? `case-${data.id}`}
+                  width={780}
+                  height={360}
+                  className="rounded-lg object-cover"
+                  onError={() => setShowMainImage(false)}
+                />
+              ) : (
+                <div className="w-full max-w-4xl h-72 rounded-lg bg-gray-50" />
+              )}
             </div>
-           <div id="team">
-            <h2 className="text-2xl font-medium font-instrument mb-3">The Project Team</h2>
-            <div className="flex flex-wrap gap-8 mt-8">
-                {[
-                { name: "Alex Rivera", role: "Marketing Director", img: "/assets/case-study-member1.png" },
-                { name: "Priya Mehta", role: "Creative Lead", img: "/assets/case-study-member2.png" },
-                { name: "Ethan Zhao", role: "Growth Strategist", img: "/assets/case-study-member3.png" },
-                ].map((m, i) => (
-                <div key={i} className="flex flex-col items-center text-center">
-                    <Image
-                    src={m.img}
-                    alt={m.name}
-                    width={80}
-                    height={80}
-                    className="rounded-full mb-3 object-cover"
-                    />
-                    <p className="font-medium text-lg">{m.name}</p>
-                    <p className="text-(--color-light-2) text-sm">{m.role}</p>
-                </div>
-                ))}
+
+            <div id="team">
+              <h2 className="text-2xl font-medium font-instrument mb-3">The Project Team</h2>
+              <div className="flex flex-wrap gap-8 mt-8">
+                {teamFromDb.length ? (
+                  teamFromDb.map((m: any, i: number) => {
+                    const imgUrl = m?.image ? adminImageUrl(m.image) : "";
+                    return (
+                      <div key={i} className="flex flex-col items-center text-center">
+                        {imgUrl ? (
+                         
+                          <img
+                            src={imgUrl}
+                            alt={m.name}
+                            width={80}
+                            height={80}
+                            className="rounded-full mb-3 object-cover"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).style.display = "none";
+                            }}
+                          />
+                        ) : (
+                          <div className="w-20 h-20 rounded-full bg-gray-100 mb-3" />
+                        )}
+                        <p className="font-medium text-lg">{m.name}</p>
+                        <p className="text-(--color-light-2) text-sm">{m.role}</p>
+                      </div>
+                    );
+                  })
+                ) : (
+                  <>
+                    {[
+                      { name: "Alex Rivera", role: "Marketing Director", img: "/assets/case-study-member1.png" },
+                      { name: "Priya Mehta", role: "Creative Lead", img: "/assets/case-study-member2.png" },
+                      { name: "Ethan Zhao", role: "Growth Strategist", img: "/assets/case-study-member3.png" },
+                    ].map((m, i) => (
+                      <div key={i} className="flex flex-col items-center text-center">
+                        <Image src={m.img} alt={m.name} width={80} height={80} className="rounded-full mb-3 object-cover" />
+                        <p className="font-medium text-lg">{m.name}</p>
+                        <p className="text-(--color-light-2) text-sm">{m.role}</p>
+                      </div>
+                    ))}
+                  </>
+                )}
+              </div>
             </div>
-            </div>
+
             <div className="pt-16 mt-16 text-left relative">
               <Image
                 src="/assets/updown.png"

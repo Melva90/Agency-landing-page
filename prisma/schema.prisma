@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Contact {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  telegramOrWhatsapp String
+  email              String
+  message            String
+  createdAt          DateTime @default(now())
+}
+
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  email     String
+  telegram  String
+  service   String
+  website   String?
+  project   String
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  name      String?
+  updatedAt DateTime?
+}
+
+model CaseStudy {
+  id                  Int                   @id @default(autoincrement())
+  thumbnail           String?
+  content             String                @db.LongText
+  status              CaseStudy_status      @default(DRAFT)
+  deletedAt           DateTime?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime?
+  CaseStudyService    CaseStudyService[]
+  CaseStudyTeamMember CaseStudyTeamMember[]
+}
+
+model CaseStudyService {
+  id          Int        @id @default(autoincrement())
+  name        String
+  caseStudyId Int?
+  createdAt   DateTime   @default(now())
+  deletedAt   DateTime?
+  updatedAt   DateTime?
+  CaseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
+
+  @@index([caseStudyId], map: "CaseStudyService_caseStudyId_fkey")
+}
+
+model CaseStudyTeamMember {
+  id          Int        @id @default(autoincrement())
+  name        String
+  role        String
+  caseStudyId Int?
+  createdAt   DateTime   @default(now())
+  deletedAt   DateTime?
+  updatedAt   DateTime?
+  CaseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
+
+  @@index([caseStudyId], map: "CaseStudyTeamMember_caseStudyId_fkey")
+}
+
+model PartnerLogo {
+  id        Int       @id @default(autoincrement())
+  image     String?
+  altText   String
+  position  Int?
+  createdAt DateTime  @default(now())
+  deletedAt DateTime?
+}
+
+model TeamMember {
+  id        Int       @id @default(autoincrement())
+  name      String
+  role      String
+  image     String?
+  order     Int       @default(999)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime?
+  deletedAt DateTime?
+}
+
+enum CaseStudy_status {
+  PUBLISHED
+  DRAFT
+  DELETED
+}

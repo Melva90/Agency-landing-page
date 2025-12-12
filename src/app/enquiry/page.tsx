@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import Enquiry from "@/views/enquiry";
-import React from "react";
 
-const HomePage = () => {
-  return <Enquiry />;
-};
-
-export default HomePage;
+export default function HomePage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Enquiry />
+    </Suspense>
+  );
+}
