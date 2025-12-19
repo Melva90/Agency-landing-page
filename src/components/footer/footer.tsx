@@ -63,6 +63,7 @@ export default function Footer() {
           <ul className="space-y-2 text-(--color-light-5) text-sm">
             <li><a href="tel:+918754587656">+91 87545 87656</a></li>
             <li><a href="mailto:info@ncglobalmedia.com">info@ncglobalmedia.com</a></li>
+            <li><a href="address">NC Global Media, FZCO Dubai Silicon Oasis, DDP, Building A2, Dubai, UAE</a></li>
           </ul>
         </div>
       </div>

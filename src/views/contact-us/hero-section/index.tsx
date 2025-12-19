@@ -94,18 +94,18 @@ export default function ContactHero() {
             <div>
               <h3 className="font-medium mb-2">Address</h3>
               <p>
-                NC Global Media FZCO <br />
-                Building A2, Dubai Digital Park, <br />
-                Dubai Silicon Oasis, <br />
-                Dubai, United Arab Emirates — 00000
+                NC Global Media, FZCO <br />
+                Dubai Silicon Oasis, DDP, <br />
+                Building A2, <br />
+                Dubai, UAE
               </p>
             </div>
             <div>
-              <p className="lg:mt-8">
-                NC Global Media FZCO <br />
-                Building A2, Dubai Digital Park, <br />
-                Dubai Silicon Oasis, <br />
-                Dubai, United Arab Emirates — 00000
+              <p>
+                NC Global Media, FZCO <br />
+                Dubai Silicon Oasis, DDP, <br />
+                Building A2, <br />
+                Dubai, UAE
               </p>
             </div>
           </div>
