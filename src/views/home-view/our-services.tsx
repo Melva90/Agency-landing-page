@@ -86,7 +86,7 @@ const itemVariants = {
 
 export default function OurServices() {
   return (
-    <section className="font-host w-full bg-black text-white px-6 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24">
+    <section id="our-services" className="font-host w-full bg-black text-white px-6 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row justify-between items-start mb-12 md:mb-16 lg:mb-20">
           <div className="flex items-center gap-2 mb-6 lg:mb-0">
@@ -113,12 +113,14 @@ export default function OurServices() {
                 What We Do for <br className="hidden sm:block" /> Web3 Brands
               </MotionH2>
             </div>
+            <Link href="/contact-us">
             <Button
               variant="link"
               className="text-white hover:text-primary flex items-center gap-2 text-sm sm:text-base md:text-lg font-medium pl-0 mt-4 lg:ml-32"
             >
               Let’s Build Together <ArrowUpRight className="w-4 h-4" />
             </Button>
+          </Link>
           </div>
         </div>
         <MotionDiv

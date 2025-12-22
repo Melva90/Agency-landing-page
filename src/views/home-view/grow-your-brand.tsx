@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -73,6 +74,7 @@ export default function GrowYourBrand() {
               transition={{ type: "spring", stiffness: 200 }}
               className="flex justify-start mt-6"
             >
+             <Link href="/enquiry">
               <Button className="bg-white text-black text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg font-medium flex items-center gap-2 hover:bg-gray-100 transition">
                 <motion.span
                   whileHover={{ x: 4 }}
@@ -82,6 +84,7 @@ export default function GrowYourBrand() {
                   4.2k readers • Explore <ArrowRight size={16} />
                 </motion.span>
               </Button>
+            </Link>
             </motion.div>
           </motion.div>
           <motion.div

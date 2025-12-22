@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,13 +35,14 @@ const Index = () => {
       >
         <source src="/assets/medium.mp4" type="video/mp4" />
       </video>
+
       <motion.div
         className="absolute inset-0 bg-black/50 z-0"
         animate={{ opacity: [0.5, 0.65, 0.5] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <section className="relative z-10 flex flex-col h-200 items-center justify-center text-center min-h-screen px-6 lg:mt-10 overflow-hidden">
+      <section className="relative z-10 flex flex-col items-center justify-center text-center min-h-screen px-6 lg:mt-10 overflow-hidden">
         <motion.div
           className="absolute w-160 h-160 bg-cyan-500/10 rounded-full blur-[160px] -z-10"
           animate={{
@@ -54,6 +56,7 @@ const Index = () => {
             repeatType: "mirror",
           }}
         />
+
         <motion.div
           className="absolute inset-0 bg-[url('/grid-bg.svg')] bg-cover bg-center opacity-10 pointer-events-none"
           animate={{
@@ -65,6 +68,7 @@ const Index = () => {
             ease: "linear",
           }}
         />
+
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -91,6 +95,7 @@ const Index = () => {
               End-to-End
             </p>
           </motion.div>
+
           <motion.h1
             variants={itemVariants}
             className="font-host font-semibold text-white leading-tight max-w-6xl text-4xl md:text-6xl lg:text-7xl mt-6"
@@ -110,14 +115,15 @@ const Index = () => {
             <br className="hidden md:block" />
             Curated for Impact and Trust
           </motion.h1>
+
           <motion.p
             variants={itemVariants}
             className="font-host mt-8 text-base md:text-lg lg:text-2xl text-(--color-light-1) max-w-3xl"
           >
-            We help brands grow through purpose-driven digital campaigns, PR{" "}
-            <br className="hidden md:block" />
-            & creative design
+            We help brands grow through purpose-driven digital campaigns, PR
+            <br className="hidden md:block" /> & creative design
           </motion.p>
+
           <motion.div
             variants={itemVariants}
             className="flex flex-col sm:flex-row items-center justify-center gap-8 mt-10 lg:mt-16"
@@ -127,19 +133,22 @@ const Index = () => {
               whileTap={{ scale: 0.97 }}
               className="relative group"
             >
-              <Button className="font-instrument w-72 sm:w-80 h-14 text-lg rounded-lg bg-primary text-black overflow-hidden relative">
-                <span className="relative z-10 flex items-center">
-                  Get Free Consultation
-                  <ArrowUpRight className="w-4 h-4 ml-2" />
-                </span>
-                <motion.div
-                  className="absolute inset-0 bg-linear-to-r from-cyan-400 via-teal-300 to-cyan-400 opacity-0 group-hover:opacity-100"
-                  initial={{ x: "-100%" }}
-                  whileHover={{ x: "0%" }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                />
-              </Button>
+              <Link href="/contact-us">
+                <Button className="font-instrument w-72 sm:w-80 h-14 text-lg rounded-lg bg-primary text-black overflow-hidden relative">
+                  <span className="relative z-10 flex items-center">
+                    Get Free Consultation
+                    <ArrowUpRight className="w-4 h-4 ml-2" />
+                  </span>
+                  <motion.div
+                    className="absolute inset-0 bg-linear-to-r from-cyan-400 via-teal-300 to-cyan-400 opacity-0 group-hover:opacity-100"
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                  />
+                </Button>
+              </Link>
             </motion.div>
+
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
