@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2 mb-4">
             <Image
-              src="/assets/Ncgm-logo.png"
+              src="/assets/NCGM-logo.png"
               alt="NC Global Media"
               width={32}
               height={32}

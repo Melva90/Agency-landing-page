@@ -6,14 +6,43 @@ import { ArrowRight } from "lucide-react";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaLinkedinIn } from "react-icons/fa";
 import { motion } from "framer-motion";
-import useTeamMembers from "@/hooks/use-team-members"; 
-import { adminImageUrl } from "../../../utils/image"; 
+
+const teamMembers = [
+  {
+    id: 1,
+    name: "Alex Johnson",
+    role: "Founder & CEO",
+    image: "/assets/team-members1.png",
+    twitter: "#",
+    linkedin: "#",
+  },
+  {
+    id: 2,
+    name: "Sophia Williams",
+    role: "Head of Marketing",
+    image: "/assets/team-members2.png",
+    twitter: "#",
+    linkedin: "#",
+  },
+  {
+    id: 3,
+    name: "Daniel Kim",
+    role: "Blockchain Strategist",
+    image: "/assets/team-members3.png",
+    twitter: "#",
+    linkedin: "#",
+  },
+  {
+    id: 4,
+    name: "Emma Rodriguez",
+    role: "Creative Director",
+    image: "/assets/team-members4.png",
+    twitter: "#",
+    linkedin: "#",
+  },
+];
 
 export default function OurTeam() {
-  const { data, loading, error } = useTeamMembers();
-
-  const teamMembers = (data ?? []).filter((m) => m.image && m.image.trim().length > 0);
-
   return (
     <motion.section
       className="font-instrument w-full bg-white text-(--color-dark-1) font-host py-20 px-6 lg:px-16"
@@ -59,7 +88,7 @@ export default function OurTeam() {
             transition={{ duration: 0.7, delay: 0.12 }}
             viewport={{ once: true }}
           >
-            A collective of strategists, designers, creators, and crypto believers — 
+            A collective of strategists, designers, creators, and crypto believers —
             all united by one goal: to make blockchain mainstream.
           </motion.p>
 
@@ -70,128 +99,107 @@ export default function OurTeam() {
             transition={{ duration: 0.7, delay: 0.16 }}
             viewport={{ once: true }}
           >
-            At NC Global Media, our values form the foundation of every idea, 
+            At NC Global Media, our values form the foundation of every idea,
             collaboration, and success story we create.
             <span className="block h-4" />
-            We’re not just a marketing agency — we’re a collective of strategists, designers, creators, and crypto believers, 
-            all united by one mission: to make blockchain mainstream.
+            We’re not just a marketing agency — we’re a collective of strategists,
+            designers, creators, and crypto believers, all united by one mission:
+            to make blockchain mainstream.
           </motion.p>
         </div>
       </div>
-
       <div className="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-16">
-        {loading &&
-          Array.from({ length: 8 }).map((_, i) => (
+        {teamMembers.map((member, i) => {
+          const entranceDelay = 0.12 + i * 0.06;
+          return (
             <motion.div
-              key={`skel-${i}`}
+              key={member.id}
               className="group flex flex-col lg:items-start items-center text-center lg:text-left cursor-pointer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.06 + i * 0.04 }}
+              initial={{ opacity: 0, y: 20, scale: 0.995 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.75, ease: "easeOut", delay: entranceDelay }}
               viewport={{ once: true }}
+              whileHover={{ scale: 1.02 }}
             >
-              <div className="relative w-full h-70 aspect-square bg-(--color-bg-5) shadow-md rounded-none" />
-            </motion.div>
-          ))}
-
-        {error && (
-          <div className="col-span-full text-red-500">Failed to load team members — {String(error)}</div>
-        )}
-
-        {!loading &&
-          teamMembers.map((member, i) => {
-            const entranceDelay = 0.12 + i * 0.06;
-            const src = adminImageUrl(member.image);
-
-            return (
               <motion.div
-                key={member.id ?? i}
-                className="group flex flex-col lg:items-start items-center text-center lg:text-left cursor-pointer"
-                initial={{ opacity: 0, y: 20, scale: 0.995 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.75, ease: "easeOut", delay: entranceDelay }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
+                className="relative w-full h-70 aspect-square bg-(--color-bg-5) shadow-md transition-all duration-500 transform rounded-none 
+                           group-hover:rounded-tr-xl group-hover:rounded-br-xl group-hover:-translate-y-2 overflow-visible"
               >
                 <motion.div
-                  className="relative w-full h-70 aspect-square bg-(--color-bg-5) shadow-md transition-all duration-500 transform rounded-none 
-                           group-hover:rounded-tr-xl group-hover:rounded-br-xl group-hover:-translate-y-2 overflow-visible"
+                  className="w-full h-full relative"
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{
+                    duration: 4 + (i % 3) * 0.4,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
+                  whileHover={{ y: -6 }}
                 >
-                  <motion.div
-                    className="w-full h-full relative"
-                    animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 4 + (i % 3) * 0.4, ease: "easeInOut", repeat: Infinity }}
-                    whileHover={{ y: -6 }}
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    width={160}
+                    height={180}
+                    className="absolute bottom-0 left-1/2 lg:left-[-20%] lg:w-50 lg:h-60 -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 
+                               grayscale group-hover:grayscale-0 transition-all duration-500"
+                  />
+                  <div
+                    className="absolute top-3 right-3 flex gap-2 opacity-0 pointer-events-none transition-all duration-300 
+                               group-hover:opacity-100 group-hover:pointer-events-auto"
                   >
-                    <Image
-                      src={src}
-                      alt={member.name}
-                      width={160}
-                      height={180}
-                      unoptimized
-                      className="absolute bottom-0 left-1/2 lg:left-[-20%] lg:w-50 lg:h-60 -translate-x-1/2 lg:translate-x-0 object-cover opacity-90 
-                                 grayscale group-hover:grayscale-0 transition-all duration-500"
-                    />
-
-                    <div
-                      className="absolute top-3 right-3 flex gap-2 opacity-0 pointer-events-none transition-all duration-300 
-                                 group-hover:opacity-100 group-hover:pointer-events-auto"
+                    <a
+                      href={member.twitter}
+                      className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
+                                 hover:bg-primary transition"
+                      aria-label={`${member.name} Twitter`}
                     >
-                      <a
-                        href="#"
-                        className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
-                                   hover:bg-primary hover:text-white transition"
-                        aria-label={`${member.name} Twitter`}
-                      >
-                        <RiTwitterXFill size={16} />
-                      </a>
-                      <a
-                        href="#"
-                        className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
-                                   hover:bg-primary hover:text-white transition"
-                        aria-label={`${member.name} LinkedIn`}
-                      >
-                        <FaLinkedinIn size={16} />
-                      </a>
-                    </div>
-                  </motion.div>
-                </motion.div>
-
-                <div className="flex flex-col lg:items-start items-center mt-3 lg:-ml-6">
-                  <motion.h3
-                    className="text-sm font-medium border border-gray-300 rounded-full px-4 py-1"
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: entranceDelay + 0.06 }}
-                    viewport={{ once: true }}
-                  >
-                    {member.name}
-                  </motion.h3>
-
-                  <motion.p
-                    className="text-xs text-(--color-light-2) mt-1"
-                    initial={{ opacity: 0, y: 8 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: entranceDelay + 0.08 }}
-                    viewport={{ once: true }}
-                  >
-                    {member.role}
-                  </motion.p>
-                </div>
+                    <RiTwitterXFill size={16} />
+                  </a>
+                  <a
+                    href={member.linkedin}
+                    className="w-8 h-8 rounded-full bg-(--color-dark-1) text-white flex items-center justify-center shadow 
+                                 hover:bg-primary transition"
+                    aria-label={`${member.name} LinkedIn`}
+                    >
+                  <FaLinkedinIn size={16} />
+                </a>
+              </div>
+            </motion.div>
               </motion.div>
-            );
-          })}
-      </div>
 
-      <div className="flex justify-center mt-14">
-        <motion.button
-          className="flex items-center gap-2 border border-(--color-light-9) px-6 py-2 hover:bg-gray-50 transition"
-          whileHover={{ translateY: -3 }}
-          whileTap={{ scale: 0.98 }}
+      <div className="flex flex-col lg:items-start items-center mt-3 lg:-ml-6">
+        <motion.h3
+          className="text-sm font-medium border border-gray-300 rounded-full px-4 py-1"
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: entranceDelay + 0.06 }}
+          viewport={{ once: true }}
         >
-          View more <ArrowRight size={16} />
-        </motion.button>
+          {member.name}
+        </motion.h3>
+        <motion.p
+          className="text-xs text-(--color-light-2) mt-1"
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: entranceDelay + 0.08 }}
+          viewport={{ once: true }}
+        >
+          {member.role}
+        </motion.p>
       </div>
-    </motion.section>
+    </motion.div>
+  );
+})}
+      </div >
+  <div className="flex justify-center mt-14">
+    <motion.button
+      className="flex items-center gap-2 border border-(--color-light-9) px-6 py-2 hover:bg-gray-50 transition"
+      whileHover={{ translateY: -3 }}
+      whileTap={{ scale: 0.98 }}
+    >
+      View more <ArrowRight size={16} />
+    </motion.button>
+  </div>
+    </motion.section >
   );
 }
