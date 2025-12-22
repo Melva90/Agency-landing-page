@@ -15,7 +15,7 @@ import { useCreateEnquiry } from "@/hooks/use-create-enquiry";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
-  email: z.string().email("Valid email required"),
+  email: z.email("Valid email required"),
   telegram: z.string().min(2, "Telegram is required"),
   service: z.string().min(1, "Please select a service"),
   website: z.string().optional(),
