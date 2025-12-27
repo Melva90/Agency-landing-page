@@ -1,16 +1,13 @@
-export function adminImageUrl(filename?: string | null) {
-  if (!filename) return "";
+export function adminImageUrl(image?: string | null) {
+  if (!image) return "";
+
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
 
   const base =
-    (process.env.NEXT_PUBLIC_API_BASE ||
-      process.env.NEXT_PUBLIC_ADMIN_BASE ||
-      "")
-      .replace(/\/$/, "");
+    process.env.NEXT_PUBLIC_ADMIN_BASE?.replace(/\/$/, "") ||
+    "";
 
-  if (!base) {
-    console.warn("adminImageUrl: missing NEXT_PUBLIC_API_BASE / NEXT_PUBLIC_ADMIN_BASE");
-    return `/api/uploads?file=${filename}`;
-  }
-  
-  return `${base}/api/uploads?file=${filename}`;
+  return `${base}/${image.replace(/^\/+/, "")}`;
 }
