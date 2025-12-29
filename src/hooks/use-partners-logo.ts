@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type PartnerLogo = {
   id: number;
-  image: string;    
+  image: string;
   altText: string;
   position: number | null;
   createdAt: string;
@@ -10,19 +10,18 @@ export type PartnerLogo = {
 };
 
 export default function usePartnersLogo() {
-  const [data, setData] = useState<PartnerLogo[] | null>(null);
+  const [data, setData] = useState<PartnerLogo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const base = process.env.NEXT_PUBLIC_ADMIN_BASE?.replace(/\/$/, "") ?? "";
-
     async function fetchLogos() {
       try {
-        const res = await fetch(`${base}/api/partners-logo`);
+        const res = await fetch("/api/partners-logo");
         if (!res.ok) throw new Error("Failed to fetch partner logos");
+
         const json = await res.json();
-        setData(json.data);
+        setData(json.data ?? []);
       } catch (err: any) {
         setError(err.message);
       } finally {

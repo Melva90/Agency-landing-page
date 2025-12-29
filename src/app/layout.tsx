@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Host_Grotesk, Instrument_Sans } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Host_Grotesk,
+  Instrument_Sans,
+} from "next/font/google";
 import "./globals.css";
-import Header from "@/components/header/header"; 
+import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
-import { Toaster } from "react-hot-toast"; 
+import { Toaster } from "react-hot-toast";
+import ReactQueryProvider from "@/components/react-query-provider"; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,18 +46,28 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hostGrotesk.variable} ${instrumentSans.variable} antialiased bg-black text-white`}
       >
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <ReactQueryProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
 
-        <Toaster 
-          position="top-right" 
-          toastOptions={{
-            style: { background: "#222", color: "#fff", borderRadius: "8px" },
-            success: { iconTheme: { primary: "#22c55e", secondary: "#111" } },
-            error: { iconTheme: { primary: "#ef4444", secondary: "#111" } },
-          }}
-        />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              style: {
+                background: "#222",
+                color: "#fff",
+                borderRadius: "8px",
+              },
+              success: {
+                iconTheme: { primary: "#22c55e", secondary: "#111" },
+              },
+              error: {
+                iconTheme: { primary: "#ef4444", secondary: "#111" },
+              },
+            }}
+          />
+        </ReactQueryProvider>
       </body>
     </html>
   );
