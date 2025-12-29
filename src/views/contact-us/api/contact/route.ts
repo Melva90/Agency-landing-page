@@ -4,7 +4,7 @@ import * as z from 'zod';
 const ContactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
   telegramOrWhatsapp: z.string().min(3, "Contact must be a valid ID or number."),
-  email: z.string().email("Enter a valid email address."),
+  email: z.email("Enter a valid email address."),
   message: z.string().min(10, "Message should be at least 10 characters."),
 });
 

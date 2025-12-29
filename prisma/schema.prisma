@@ -1,6 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
@@ -35,17 +35,17 @@ model User {
   password  String
   createdAt DateTime @default(now())
   name      String?
-  updatedAt DateTime?
+  updatedAt DateTime
 }
 
 model CaseStudy {
   id                  Int                   @id @default(autoincrement())
-  thumbnail           String?
+  thumbnail           String
   content             String                @db.LongText
   status              CaseStudy_status      @default(DRAFT)
   deletedAt           DateTime?
   createdAt           DateTime              @default(now())
-  updatedAt           DateTime?
+  updatedAt           DateTime
   CaseStudyService    CaseStudyService[]
   CaseStudyTeamMember CaseStudyTeamMember[]
 }
@@ -56,7 +56,7 @@ model CaseStudyService {
   caseStudyId Int?
   createdAt   DateTime   @default(now())
   deletedAt   DateTime?
-  updatedAt   DateTime?
+  updatedAt   DateTime
   CaseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
 
   @@index([caseStudyId], map: "CaseStudyService_caseStudyId_fkey")
@@ -69,7 +69,7 @@ model CaseStudyTeamMember {
   caseStudyId Int?
   createdAt   DateTime   @default(now())
   deletedAt   DateTime?
-  updatedAt   DateTime?
+  updatedAt   DateTime
   CaseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
 
   @@index([caseStudyId], map: "CaseStudyTeamMember_caseStudyId_fkey")
@@ -77,7 +77,7 @@ model CaseStudyTeamMember {
 
 model PartnerLogo {
   id        Int       @id @default(autoincrement())
-  image     String?
+  image     String
   altText   String
   position  Int?
   createdAt DateTime  @default(now())
@@ -91,8 +91,32 @@ model TeamMember {
   image     String?
   order     Int       @default(999)
   createdAt DateTime  @default(now())
-  updatedAt DateTime?
+  updatedAt DateTime
   deletedAt DateTime?
+}
+
+model Page {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique
+  title       String
+  isEnabled   Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime
+  PageSection PageSection[]
+}
+
+model PageSection {
+  id        Int      @id @default(autoincrement())
+  pageId    Int
+  key       String
+  label     String
+  order     Int
+  isEnabled Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+  Page      Page     @relation(fields: [pageId], references: [id])
+
+  @@unique([pageId, key])
 }
 
 enum CaseStudy_status {
