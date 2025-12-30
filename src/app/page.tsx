@@ -16,7 +16,6 @@ export default function HomePage() {
     }
   }, [data, isLoading, error, router]);
 
-  // ✅ Proper in-page loader
   if (isLoading) {
   return (
     <div className="flex items-center justify-center min-h-[100vh] bg-neutral-900">

@@ -48,8 +48,6 @@ export default function RootLayout({
       >
         <ReactQueryProvider>
           <Header />
-
-          {/* Page content (loader handled by loading.tsx) */}
           <main>{children}</main>
 
           <Footer />
