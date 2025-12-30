@@ -9,7 +9,7 @@ import "./globals.css";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 import { Toaster } from "react-hot-toast";
-import ReactQueryProvider from "@/components/react-query-provider"; 
+import ReactQueryProvider from "@/components/react-query-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +49,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <Header />
           <main>{children}</main>
+
           <Footer />
 
           <Toaster
