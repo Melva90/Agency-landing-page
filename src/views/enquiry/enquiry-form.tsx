@@ -87,7 +87,7 @@ export default function EnquiryForm() {
       <div className="w-full max-w-3xl bg-white/5 backdrop-blur-sm border border-white/6 rounded-2xl shadow-lg p-8 md:p-10">
         <div className="mb-6 md:mb-8">
           <h2 className="text-2xl md:text-3xl font-semibold">Start a Conversation</h2>
-          <p className="mt-2 text-sm md:text-base text-(--color-light-3) max-w-[70%]">
+          <p className="mt-2 text-sm md:text-base text-white max-w-[70%]">
             Tell us about your project — we’ll get back with a bespoke plan and next steps.
           </p>
         </div>

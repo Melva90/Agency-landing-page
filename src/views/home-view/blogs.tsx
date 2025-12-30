@@ -85,7 +85,7 @@ export default function Blogs() {
               suite of marketing and media services
             </p>
             <Link
-              href="#"
+              href="/404"
               className="inline-flex items-center gap-2 text-base font-medium hover:text-(--color-light-8) transition mt-4 lg:mt-16 group"
             >
               <span>View all blogs</span>

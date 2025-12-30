@@ -5,8 +5,11 @@ import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 const Index = () => {
+  const router = useRouter();
+
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
@@ -133,20 +136,22 @@ const Index = () => {
               whileTap={{ scale: 0.97 }}
               className="relative group"
             >
-              <Link href="/contact-us">
-                <Button className="font-instrument w-72 sm:w-80 h-14 text-lg rounded-lg bg-primary text-black overflow-hidden relative">
-                  <span className="relative z-10 flex items-center">
-                    Get Free Consultation
-                    <ArrowUpRight className="w-4 h-4 ml-2" />
-                  </span>
-                  <motion.div
-                    className="absolute inset-0 bg-linear-to-r from-cyan-400 via-teal-300 to-cyan-400 opacity-0 group-hover:opacity-100"
-                    initial={{ x: "-100%" }}
-                    whileHover={{ x: "0%" }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                  />
-                </Button>
-              </Link>
+              <Button
+                onClick={() => router.push("/contact-us")}
+                className="font-instrument w-72 sm:w-80 h-14 text-lg rounded-lg bg-primary text-black overflow-hidden relative"
+              >
+                <span className="relative z-10 flex items-center">
+                  Get Free Consultation
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </span>
+
+                <motion.div
+                  className="absolute inset-0 bg-linear-to-r from-cyan-400 via-teal-300 to-cyan-400 opacity-0 group-hover:opacity-100"
+                  initial={{ x: "-100%" }}
+                  whileHover={{ x: "0%" }}
+                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                />
+              </Button>
             </motion.div>
 
             <motion.div
@@ -156,13 +161,14 @@ const Index = () => {
             >
               <Button
                 variant="outline"
+                onClick={() => {
+                  document.getElementById("case-studies")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
                 className="font-instrument w-72 sm:w-80 h-14 text-lg rounded-lg border-white/30 text-white bg-transparent relative overflow-hidden"
               >
                 <span className="relative z-10">View Case Studies</span>
-                <motion.div
-                  className="absolute inset-0 bg-white/10 blur-2xl opacity-0 group-hover:opacity-100"
-                  transition={{ duration: 0.6 }}
-                />
               </Button>
             </motion.div>
           </motion.div>

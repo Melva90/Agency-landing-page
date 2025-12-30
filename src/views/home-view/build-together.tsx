@@ -3,9 +3,10 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function BuildTogether() {
+  const router = useRouter();
   const text = "Let’s Build Beyond the Hype";
 
   return (
@@ -45,20 +46,22 @@ export default function BuildTogether() {
             </motion.p>
           </div>
         </div>
+
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 1, duration: 0.6, ease: "easeOut" }}
         >
-          <Link href="/enquiry">
-            <Button className="group relative overflow-hidden bg-(--color-light-7) hover:bg-(--color-light-3) text-(--color-light-5) text-sm font-medium rounded-2xl h-16 px-8 transition-all duration-500">
-              <span className="relative z-10 flex items-center">
-                START YOUR JOURNEY
-                <ArrowUpRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </span>
-              <span className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-out" />
-            </Button>
-          </Link>
+          <Button
+            onClick={() => router.push("/enquiry")}
+            className="group relative overflow-hidden bg-(--color-light-7) hover:bg-(--color-light-3) text-(--color-light-5) text-sm font-medium rounded-2xl h-16 px-8 transition-all duration-500"
+          >
+            <span className="relative z-10 flex items-center">
+              START YOUR JOURNEY
+              <ArrowUpRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </span>
+            <span className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 ease-out" />
+          </Button>
         </motion.div>
       </div>
     </section>

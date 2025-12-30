@@ -6,6 +6,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 const MotionCard = motion(Card);
 const MotionH2 = motion.h2;
@@ -22,13 +23,13 @@ const services = [
     title: "Content & Copywriting.",
     desc: "Craft compelling narratives that turn attention into trust and audiences into loyal communities.",
     button: "Explore Our Services",
-    tags: ["COPYWRITING", "CONTENT MARKETING", "EDUCATION","CRYPTO", "ENGAGEMENT", "WEB3"],
+    tags: ["COPYWRITING", "CONTENT MARKETING", "EDUCATION", "CRYPTO", "ENGAGEMENT", "WEB3"],
   },
   {
     title: "Web Design & Development.",
     desc: "Build visually stunning, high-performance websites tailored to every brand.",
     button: "Start Your Project",
-    tags: ["WEB DESIGN","UI/UX", "DEVELOPMENT", "RESPONSIVE DESIGN"],
+    tags: ["WEB DESIGN", "UI/UX", "DEVELOPMENT", "RESPONSIVE DESIGN"],
   },
   {
     title: "Brand Strategy & Identity.",
@@ -38,7 +39,7 @@ const services = [
   },
   {
     title: "Influencer & Community Marketing.",
-    desc: "Collaborate with key influencers and cultivate community trust to amplify your brand's reach and impact. ",
+    desc: "Collaborate with key influencers and cultivate community trust to amplify your brand's reach and impact.",
     button: "Connect with Influencers",
     tags: ["INFLUENCER MARKETING", "COMMUNITY ENGAGEMENT", "BRAND LOYALTY", "SOCIAL IMPACT"],
   },
@@ -46,23 +47,9 @@ const services = [
     title: "Analytics & Performance Tracking.",
     desc: "Utilize data-driven insights to optimize campaign performance and maximize ROI.",
     button: "Track Your Success",
-    tags: ["ANALYTICS", "DATA INSIGHTS","PERFORMANCE", "ROI", "STRATEGY"],
+    tags: ["ANALYTICS", "DATA INSIGHTS", "PERFORMANCE", "ROI", "STRATEGY"],
   },
 ];
-
-const headingVariants = {
-  hidden: { opacity: 0, x: -80 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      type: "spring",
-      stiffness: 60,
-      damping: 12,
-      delay: 0.2,
-    },
-  },
-};
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -75,18 +62,14 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 90, damping: 15 },
-  },
-};
-
 export default function OurServices() {
+  const router = useRouter();
+
   return (
-    <section id="our-services" className="font-host w-full bg-black text-white px-6 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24">
+    <section
+      id="our-services"
+      className="font-host w-full bg-black text-white px-6 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row justify-between items-start mb-12 md:mb-16 lg:mb-20">
           <div className="flex items-center gap-2 mb-6 lg:mb-0">
@@ -95,6 +78,7 @@ export default function OurServices() {
               Our Services
             </span>
           </div>
+
           <div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 md:gap-10 lg:gap-12 relative">
               <Image
@@ -116,6 +100,7 @@ export default function OurServices() {
             <Link href="/contact-us">
             <Button
               variant="link"
+              onClick={() => router.push("/enquiry")}
               className="text-white hover:text-primary flex items-center gap-2 text-sm sm:text-base md:text-lg font-medium pl-0 mt-4 lg:ml-32"
             >
               Let’s Build Together <ArrowUpRight className="w-4 h-4" />
@@ -123,6 +108,7 @@ export default function OurServices() {
           </Link>
           </div>
         </div>
+
         <MotionDiv
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 md:gap-12 items-stretch"
           initial="hidden"
@@ -156,6 +142,7 @@ export default function OurServices() {
                     />
                   </div>
                 </div>
+
                 <p className="font-instrument text-(--color-light-1) text-sm sm:text-base leading-relaxed mt-6 lg:mt-20">
                   {service.desc}
                 </p>
@@ -172,6 +159,7 @@ export default function OurServices() {
                   </Link>
                 </Button>
               </div>
+
               <div className="flex flex-wrap justify-start gap-2 sm:gap-3 mt-5 sm:mt-6">
                 {service.tags.map((tag, index) => (
                   <span
@@ -182,6 +170,7 @@ export default function OurServices() {
                   </span>
                 ))}
               </div>
+
               <Image
                 src="/assets/updown.png"
                 alt="decoration"

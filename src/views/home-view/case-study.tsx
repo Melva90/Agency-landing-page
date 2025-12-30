@@ -101,7 +101,7 @@ export default function CaseStudy() {
   };
 
   return (
-    <section className="w-full bg-white text-black px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden font-host">
+    <section id="case-studies" className="w-full bg-white text-black px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden font-host">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -133,21 +133,20 @@ export default function CaseStudy() {
             className="mt-4 sm:mt-8 lg:mt-0 text-left lg:text-right flex flex-col items-start lg:items-end"
           >
             <motion.div whileHover={{ x: 5 }}>
-              <Link href="/contact-us">
-                <Button
-                  variant="link"
-                  className="text-black hover:text-primary flex items-center gap-2 text-sm sm:text-base md:text-lg font-medium mb-2 relative group"
-                >
-                  Let's Build Together{" "}
-                  <motion.span whileHover={{ x: 2, y: -2 }} transition={{ duration: 0.2 }}>
-                    <ArrowUpRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                  </motion.span>
-                  <motion.div
-                    className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
-                    initial={false}
-                  />
-                </Button>
-              </Link>
+              <Button
+                variant="link"
+                onClick={() => router.push("/contact-us")}
+                className="text-black hover:text-primary flex items-center gap-2 text-sm sm:text-base md:text-lg font-medium mb-2 relative group"
+              >
+                Let's Build Together{" "}
+                <motion.span whileHover={{ x: 2, y: -2 }} transition={{ duration: 0.2 }}>
+                  <ArrowUpRight className="w-4 sm:w-5 h-4 sm:h-5" />
+                </motion.span>
+                <motion.div
+                  className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+                  initial={false}
+                />
+              </Button>
             </motion.div>
             <motion.p
               variants={itemVariants}
