@@ -183,7 +183,7 @@ export default function OurTeam() {
           })}
       </div>
 
-      <div className="flex justify-center mt-14">
+      {/* <div className="flex justify-center mt-14">
         <motion.button
           className="flex items-center gap-2 border border-(--color-light-9) px-6 py-2 hover:bg-gray-50 transition"
           whileHover={{ translateY: -3 }}
@@ -191,7 +191,7 @@ export default function OurTeam() {
         >
           View more <ArrowRight size={16} />
         </motion.button>
-      </div>
+      </div> */}
     </motion.section>
   );
 }

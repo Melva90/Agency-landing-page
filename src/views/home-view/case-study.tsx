@@ -100,7 +100,7 @@ export default function CaseStudy() {
   };
 
   return (
-    <section className="w-full bg-white text-black px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden font-host">
+    <section id="case-studies" className="w-full bg-white text-black px-5 sm:px-8 md:px-12 lg:px-20 py-16 md:py-20 lg:py-24 overflow-hidden font-host">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -134,6 +134,7 @@ export default function CaseStudy() {
             <motion.div whileHover={{ x: 5 }}>
               <Button
                 variant="link"
+                onClick={() => router.push("/contact-us")}
                 className="text-black hover:text-primary flex items-center gap-2 text-sm sm:text-base md:text-lg font-medium mb-2 relative group"
               >
                 Let's Build Together{" "}
