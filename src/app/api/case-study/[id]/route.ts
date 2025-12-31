@@ -4,13 +4,12 @@ import { PrismaClient } from "@/generated/prisma/client";
 const prisma = new PrismaClient();
 
 export async function GET(
-  request: NextRequest,
   context: { params: { id: string } } | { params: Promise<{ id: string }> }
 ) {
- 
-  const paramsObj = context.params instanceof Promise ? await context.params : context.params;
-  const rawId = paramsObj?.id;
+  const params =
+    context.params instanceof Promise ? await context.params : context.params;
 
+  const rawId = params?.id;
   if (!rawId) {
     return NextResponse.json({ error: "Missing id" }, { status: 400 });
   }
@@ -21,8 +20,12 @@ export async function GET(
   }
 
   try {
-    const cs = await prisma.caseStudy.findUnique({
-      where: { id },
+    const cs = await prisma.caseStudy.findFirst({
+      where: {
+        id,
+        status: "PUBLISHED",
+        deletedAt: null,
+      },
       include: {
         CaseStudyService: { where: { deletedAt: null } },
         CaseStudyTeamMember: { where: { deletedAt: null } },

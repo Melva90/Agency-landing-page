@@ -46,6 +46,7 @@ model CaseStudy {
   deletedAt           DateTime?
   createdAt           DateTime              @default(now())
   updatedAt           DateTime
+  title               String
   CaseStudyService    CaseStudyService[]
   CaseStudyTeamMember CaseStudyTeamMember[]
 }
@@ -70,6 +71,7 @@ model CaseStudyTeamMember {
   createdAt   DateTime   @default(now())
   deletedAt   DateTime?
   updatedAt   DateTime
+  image       String
   CaseStudy   CaseStudy? @relation(fields: [caseStudyId], references: [id])
 
   @@index([caseStudyId], map: "CaseStudyTeamMember_caseStudyId_fkey")

@@ -12,14 +12,10 @@ export async function GET() {
       },
       include: {
         CaseStudyService: {
-          where: {
-            deletedAt: null,
-          },
+          where: { deletedAt: null },
         },
         CaseStudyTeamMember: {
-          where: {
-            deletedAt: null,
-          },
+          where: { deletedAt: null },
         },
       },
       orderBy: {
@@ -33,9 +29,6 @@ export async function GET() {
     );
   } catch (err) {
     console.error("Error fetching case studies:", err);
-    return NextResponse.json(
-      { error: "Server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
