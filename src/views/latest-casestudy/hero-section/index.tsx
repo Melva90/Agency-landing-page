@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
 
 type Props = { image?: string | null; title: string };
 
@@ -26,13 +25,11 @@ export default function HeroSection({ image, title }: Props) {
 
         <div className="relative w-full max-w-lg mb-8">
           {imageIsValid && showImage ? (
-            <Image
+            <img
               src={image as string}
               alt="Case study hero"
-              width={700}
-              height={350}
               className="w-full h-80 rounded-2xl shadow-xl object-cover"
-              priority
+              loading="eager"
               onError={() => setShowImage(false)}
             />
           ) : (
@@ -43,10 +40,12 @@ export default function HeroSection({ image, title }: Props) {
         <p className="text-sm sm:text-base text-(--color-light-1) mb-3">
           How TokenFlex X Ignited Community
         </p>
+
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-light leading-tight mb-6 max-w-2xl">
           {title}
         </h1>
-        <a href="#" className=" text-base sm:text-lg text-(--color-light-1)">
+
+        <a href="/enquiry" className="text-base sm:text-lg text-(--color-light-1)">
           Book Your Free Strategy Call →
         </a>
       </div>

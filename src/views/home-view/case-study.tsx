@@ -206,16 +206,16 @@ export default function CaseStudy() {
                       className="overflow-hidden"
                     >
                       {imageSrc ? (
-                        <Image
+                        <img
                           src={imageSrc}
                           alt={clientLabel}
-                          width={400}
-                          height={224}
                           className="w-full h-40 sm:h-48 md:h-52 lg:h-56 object-cover rounded-2xl"
+                          loading="lazy"
                         />
                       ) : (
                         <div className="w-full h-40 sm:h-48 md:h-52 lg:h-56 bg-gray-100 rounded-2xl" />
                       )}
+
                     </motion.div>
 
                     <motion.div
