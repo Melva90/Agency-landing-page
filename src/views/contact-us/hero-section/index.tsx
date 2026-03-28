@@ -78,11 +78,11 @@ export default function ContactHero() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-15 text-sm sm:text-base">
             <div>
               <h3 className="font-medium mb-2">Email</h3>
-              <p className="text-(--color-light-1)">hello@ncglobalmedia.com</p>
+              <p className="text-(--color-light-1)">hello@agencymedia.com</p>
             </div>
             <div>
               <h3 className="font-medium mb-2">Telegram</h3>
-              <p className="text-(--color-light-1)">@NCGlobalMedia</p>
+              <p className="text-(--color-light-1)">@agencyMedia</p>
             </div>
             <div>
               <h3 className="font-medium mb-2">WhatsApp</h3>

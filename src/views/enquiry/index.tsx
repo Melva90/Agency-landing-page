@@ -22,13 +22,13 @@ export default function EnquiryPage() {
           <div className="text-center sm:text-right">
             <p className="italic mb-2">Don’t Like Forms? No Problem.</p>
             <p className="text-(--color-light-1)">If forms aren’t your thing, you can reach us directly — we love good emails.</p>
-            <p>ncglobalmedia@gmail.com</p>
+            <p>agencymedia@gmail.com</p>
           </div>
 
           <div className="text-center sm:text-right">
             <p className="italic mb-2">Interested in joining our team?</p>
             <p className="text-(--color-light-1)">Send your resume and portfolio to our email — let’s build the future of Web3 together.</p>
-            <p>careers@ncglobalmedia.com</p>
+            <p>careers@agencymedia.com</p>
           </div>
         </div>
 

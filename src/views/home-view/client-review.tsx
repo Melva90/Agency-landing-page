@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const reviews = [
   {
     id: 1,
-    text: `"NCGlobal Media not only got our project featured in CoinDesk and top crypto outlets but also helped us triple our sign-ups and significantly boost community engagement."`,
+    text: `"agency Media not only got our project featured in CoinDesk and top crypto outlets but also helped us triple our sign-ups and significantly boost community engagement."`,
     name: "Priya Kapoor",
     title: "Founder, NFTArtWorld",
     image: "/assets/client1.png",
